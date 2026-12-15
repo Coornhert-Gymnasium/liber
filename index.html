@@ -52,10 +52,10 @@ main{padding:14px 12px 40px;max-width:1400px}
 @media(max-width:760px){.cols3{grid-template-columns:minmax(0,1fr)}}
 h3.sec{margin:18px 0 6px;font:400 13px "Segoe UI",sans-serif;color:#666;text-transform:uppercase;letter-spacing:.05em}
 h3.sec:first-child{margin-top:2px}
+.view>h3.sec{margin:18px 0 8px;padding:7px 8px 8px;border-radius:6px;background:var(--blue);color:#fff;font:400 17px/1 "Segoe UI Semilight","Segoe UI",sans-serif;text-transform:none;letter-spacing:normal}
 .wp{margin-bottom:14px}
-.wp h2{margin:0;color:#fff;font:400 17px/1 "Segoe UI Semilight","Segoe UI",sans-serif;padding:7px 8px 8px;border-radius:6px;background:var(--blue)}
-.wp.compendium h2{background:var(--comp)}.wp.opdrachten h2{background:var(--opdr)}
-.wp.toetsen h2{background:var(--toets)}.wp.links h2{background:var(--links)}.wp.grey h2{background:var(--grey)}
+.wp h2{margin:0;color:var(--ink);font:inherit;padding:4px;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.wp.section-bar h2,.wp.compendium h2,#v-home .split>section.wp h2{padding:7px 8px 8px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:400 17px/1 "Segoe UI Semilight","Segoe UI",sans-serif}
 .wp ul{list-style:none;margin:8px 0 0;padding:0}
 .wp li a{display:flex;align-items:baseline;gap:8px;padding:4px 4px;border-bottom:1px solid var(--line);min-height:25px}
 .wp li a:hover{background:#eef3f9}
@@ -77,22 +77,33 @@ h3.sec:first-child{margin-top:2px}
 .insl ul{list-style:none;margin:0;padding:0 6px 6px}
 .insl li a{display:flex;align-items:baseline;gap:8px;padding:4px;border-bottom:1px solid var(--line);min-height:25px}
 .insl li a:hover{background:#eef3f9}
-.notice{background:#fff8e1;border:1px solid #f1d98a;border-left:5px solid #e0a800;border-radius:6px;padding:9px 12px;margin-bottom:14px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 10px;align-items:start}
 @media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}.side{order:2}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:8px}
-.tile{display:block;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:5px;padding:9px 11px;background:#fff;min-height:58px}
-.tile b{display:block;font-weight:600;font-size:15px}
-.tile span{display:block;font-size:12px;color:#888;margin-top:2px}
-a.tile:hover{background:#eef3f9;border-color:var(--blue)}
+#v-home .split{display:block}
+#v-home .tiles{display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 6px;margin-top:8px}
+.category-list{margin-top:8px}
+.tile{display:block;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px;background:transparent;min-height:25px}
+.tile b{display:block;font-weight:400;font-size:14px}
+.tile span{display:block;font-size:11.5px;color:#888;margin-top:2px}
+#v-home .tile span{display:none}
+.domain-section .tile span{display:none}
+a.tile:hover{background:#eef3f9}
+a.tile:hover b{color:var(--blue)}
 a.tile:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-.tile.off{opacity:.55;border-top-color:#bbb}
+.tile.off{opacity:.55}
 .wp li.na{padding:6px 4px;color:#888;font-style:italic;border-bottom:1px solid var(--line)}
 .menu{max-height:75vh;overflow-y:auto}
 footer{padding:0 12px 30px;color:#999;font-size:11.5px}
 </style>
+<style>
+[hidden]{display:none!important}
+.wp h2 a{display:block;margin:-4px;padding:4px;color:inherit}
+.wp h2 a:hover{background:#eef3f9;color:var(--blue);text-decoration:none}
+.wp h2 a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+</style>
 <main>
-<div class="view" id="v-home" data-title="Liber" data-crumb=""><div class="notice"><b>Liber werkt tijdelijk niet zoals gewoonlijk.</b> Op deze noodpagina vind je al het lesmateriaal. De bestanden openen in SharePoint; log in met je Coornhert-account.</div><div class="split"><div class="side"><section class="wp blue"><h2>Mijn modules</h2><ul><li class="na">Tijdelijk niet beschikbaar</li></ul></section><section class="wp blue"><h2>Mijn vakken</h2><ul><li class="na">Tijdelijk niet beschikbaar</li></ul></section></div><section class="wp blue"><h2>Alle vakken</h2><div class="tiles"><a class="tile" href="#aardrijkskunde"><b>Aardrijkskunde</b><span>61 modules · studiewijzers</span></a><a class="tile" href="#biologie"><b>Biologie BB</b><span>63 modules · studiewijzers</span></a><a class="tile" href="#biologieob"><b>Biologie OB</b><span>40 modules · studiewijzers</span></a><a class="tile" href="#bv"><b>BV</b><span>45 modules · studiewijzers</span></a><a class="tile" href="#debat"><b>Debat</b><span>17 modules</span></a><a class="tile" href="#domus"><b>Domus</b><span>1 module</span></a><a class="tile" href="#duits"><b>Duits</b><span>27 modules · studiewijzers</span></a><a class="tile" href="#economie"><b>Economie</b><span>26 modules · studiewijzers</span></a><a class="tile" href="#engels"><b>Engels</b><span>48 modules · studiewijzers</span></a><a class="tile" href="#filosofie"><b>Filosofie</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#frans"><b>Frans</b><span>114 modules · studiewijzers</span></a><a class="tile" href="#geschiedenis"><b>Geschiedenis</b><span>46 modules · studiewijzers</span></a><a class="tile" href="#grieks"><b>Grieks</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#hpg"><b>HPG</b><span>1 module</span></a><a class="tile" href="#kcv"><b>KCV</b><span>30 modules · studiewijzers</span></a><a class="tile" href="#latijn"><b>Latijn</b><span>37 modules · studiewijzers</span></a><a class="tile" href="#lic"><b>LIC</b><span>82 modules · studiewijzers</span></a><a class="tile" href="#lo"><b>LO</b><span>1 module</span></a><a class="tile" href="#maatschappijleer"><b>Maatschappijleer</b><span>10 modules · studiewijzers</span></a><a class="tile" href="#mentoraat"><b>Mentoraat</b><span>15 modules</span></a><a class="tile" href="#natuurkunde"><b>Natuurkunde</b><span>29 modules · studiewijzers</span></a><a class="tile" href="#nederlandsob"><b>Nederlands</b><span>54 modules · studiewijzers</span></a><a class="tile" href="#nlt"><b>NLT</b><span>26 modules · studiewijzers</span></a><a class="tile" href="#onderzoekenenontwerpen"><b>Onderzoeken en Ontwerpen</b><span>5 modules · studiewijzers</span></a><a class="tile" href="#profielwerkstuk"><b>Profielwerkstuk</b><span>14 modules</span></a><a class="tile" href="#scheikunde"><b>Scheikunde</b><span>82 modules · studiewijzers</span></a><a class="tile" href="#studievaardigheden"><b>Studievaardigheden</b><span>14 modules</span></a><a class="tile" href="#taalles"><b>Taalles</b><span>3 modules</span></a><a class="tile" href="#technischontwerpen"><b>Technisch Ontwerpen</b><span>8 modules · studiewijzers</span></a><a class="tile" href="#wiskundeac"><b>Wiskunde AC</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#wiskundebnieuweprogamma"><b>Wiskunde B</b><span>53 modules · studiewijzers</span></a><a class="tile" href="#wiskunded"><b>Wiskunde D</b><span>6 modules · studiewijzers</span></a><a class="tile" href="#wiskundeonderbouw"><b>Wiskunde Onderbouw</b><span>46 modules · studiewijzers</span></a><a class="tile" href="#wiskundevakoverstijgend"><b>Wiskunde Vakoverstijgend</b><span>12 modules</span></a></div></section></div></div>
+<div class="view" id="v-home" data-title="Liber" data-crumb=""><div class="split"><div class="side"><section class="wp blue"><h2>Mijn modules</h2><ul><li class="na">Tijdelijk niet beschikbaar</li></ul></section></div><section class="wp blue"><h2>Alle vakken</h2><div class="tiles"><a class="tile" href="#aardrijkskunde"><b>Aardrijkskunde</b><span>61 modules · studiewijzers</span></a><a class="tile" href="#biologie"><b>Biologie BB</b><span>63 modules · studiewijzers</span></a><a class="tile" href="#biologieob"><b>Biologie OB</b><span>40 modules · studiewijzers</span></a><a class="tile" href="#bv"><b>BV</b><span>45 modules · studiewijzers</span></a><a class="tile" href="#debat"><b>Debat</b><span>17 modules</span></a><a class="tile" href="#domus"><b>Domus</b><span>1 module</span></a><a class="tile" href="#duits"><b>Duits</b><span>27 modules · studiewijzers</span></a><a class="tile" href="#economie"><b>Economie</b><span>26 modules · studiewijzers</span></a><a class="tile" href="#engels"><b>Engels</b><span>48 modules · studiewijzers</span></a><a class="tile" href="#filosofie"><b>Filosofie</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#frans"><b>Frans</b><span>114 modules · studiewijzers</span></a><a class="tile" href="#geschiedenis"><b>Geschiedenis</b><span>46 modules · studiewijzers</span></a><a class="tile" href="#grieks"><b>Grieks</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#hpg"><b>HPG</b><span>1 module</span></a><a class="tile" href="#kcv"><b>KCV</b><span>30 modules · studiewijzers</span></a><a class="tile" href="#latijn"><b>Latijn</b><span>37 modules · studiewijzers</span></a><a class="tile" href="#lic"><b>LIC</b><span>82 modules · studiewijzers</span></a><a class="tile" href="#lo"><b>LO</b><span>1 module</span></a><a class="tile" href="#maatschappijleer"><b>Maatschappijleer</b><span>10 modules · studiewijzers</span></a><a class="tile" href="#mentoraat"><b>Mentoraat</b><span>15 modules</span></a><a class="tile" href="#natuurkunde"><b>Natuurkunde</b><span>29 modules · studiewijzers</span></a><a class="tile" href="#nederlandsob"><b>Nederlands</b><span>54 modules · studiewijzers</span></a><a class="tile" href="#nlt"><b>NLT</b><span>26 modules · studiewijzers</span></a><a class="tile" href="#onderzoekenenontwerpen"><b>Onderzoeken en Ontwerpen</b><span>5 modules · studiewijzers</span></a><a class="tile" href="#profielwerkstuk"><b>Profielwerkstuk</b><span>14 modules</span></a><a class="tile" href="#scheikunde"><b>Scheikunde</b><span>82 modules · studiewijzers</span></a><a class="tile" href="#studievaardigheden"><b>Studievaardigheden</b><span>14 modules</span></a><a class="tile" href="#taalles"><b>Taalles</b><span>3 modules</span></a><a class="tile" href="#technischontwerpen"><b>Technisch Ontwerpen</b><span>8 modules · studiewijzers</span></a><a class="tile" href="#wiskundeac"><b>Wiskunde AC</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#wiskundebnieuweprogamma"><b>Wiskunde B</b><span>53 modules · studiewijzers</span></a><a class="tile" href="#wiskunded"><b>Wiskunde D</b><span>6 modules · studiewijzers</span></a><a class="tile" href="#wiskundeonderbouw"><b>Wiskunde Onderbouw</b><span>46 modules · studiewijzers</span></a><a class="tile" href="#wiskundevakoverstijgend"><b>Wiskunde Vakoverstijgend</b><span>12 modules</span></a></div></section></div></div>
 <div class="view" id="v-aardrijkskunde" data-title="Aardrijkskunde" data-crumb="Aardrijkskunde" data-sp="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde"><h3 class="sec">Studiewijzers</h3><div class="colsN"><section class="wp blue"><h2>Klas 1</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%201/Studiewijzer%20periode%201%20Australi%C3%AB.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 1 Australië</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%201/Studiewijzer%20periode%202%20Natuurrampen.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 2 Natuurrampen</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%201/Studiewijzer%20periode%203%20Weer%20en%20klimaat.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 3 Weer en klimaat</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%201/Studiewijzer%20periode%204%20Nederland.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 4 Nederland</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 1 Coornhert junior</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%201%20Coornhert%20junior/Studiewijzer%20periode%201%20Australi%C3%AB.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 1 Australië</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 2</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%202/Studiewijzer%20periode%201%20Waanzinnig%20China.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 1 Waanzinnig China</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%202/Studiewijzer%20periode%202%20Van%20de%20bergen%20naar%20de%20zee.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 2 Van de bergen naar de zee</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%202/Studiewijzer%20periode%203%20Klimaatverandering.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 3 Klimaatverandering</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%202/Studiewijzer%20periode%204%20het%20Verenigd%20Koninkrijk.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 4 het Verenigd Koninkrijk</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 3</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%203/Een%20duurzame%20planeet%20periode%203.docx?web=1" target="_blank" rel="noopener"><span class=nm>Een duurzame planeet periode 3</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%203/Periode%201%20India.docx?web=1" target="_blank" rel="noopener"><span class=nm>Periode 1 India</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 4</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%204/Studiewijzer%20periode%201%20Globalisering.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 1 Globalisering</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%204/Studiewijzer%20periode%202%20en%203%20Globalisering%20en%20Systeem%20aarde.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 2 en 3 Globalisering en Systeem aarde</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%204/Studiewijzer%20periode%204%20Verdelingsvraagstukken.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 4 Verdelingsvraagstukken</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 5</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%205/Studiewijzer%20periode%201%20geografisch%20onderzoek%20Doorn.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 1 geografisch onderzoek Doorn</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%205/Studiewijzer%20periode%202%20Zuid-Amerika.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 2 Zuid-Amerika</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%205/Studiewijzer%20periode%203%20Wonen%20in%20Nederland.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 3 Wonen in Nederland</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%205/Studiewijzer%20periode%204%20Klimaatverandering.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 4 Klimaatverandering</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 6</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%206/Studiewijzer%20aardrijkskunde%20periode%202%20Globalisering%20en%20Leefomgeving%20Nederland.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer aardrijkskunde periode 2 Globalisering en Leefomgeving Nederland</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%206/Studiewijzer%20periode%201%20Systeem%20Aarde.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer periode 1 Systeem Aarde</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Leerjaar%206/Studiewijzer%20Zuid%20-%20Amerika%20periode%203.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer Zuid - Amerika periode 3</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Algemeen</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Aardrijkskunde/Vakinhoud/Basisvaardigheden%20aardrijkskunde%20workshop%2027%20mei%202025.pdf" target="_blank" rel="noopener"><span class=nm>Basisvaardigheden aardrijkskunde workshop 27 mei 2025</span><span class="ft pdf">pdf</span></a></li></ul></section></div><h3 class="sec">Modules</h3><div class="colsN mods"><section class="wp blue"><h2>Modules</h2><ul><li><a href="#aardrijkskunde-lerenvooraardrijkskunde-onderbouw"><span class="nm">Onderbouw</span></a></li></ul></section><section class="wp blue"><h2>Atlas </h2><ul><li><a href="#aardrijkskunde-atlas-bosatlasonline"><span class="nm">Bosatlas online</span></a></li><li><a href="#aardrijkskunde-atlas-omnummertabellen"><span class="nm">Omnummertabellen </span></a></li><li><a href="#aardrijkskunde-atlas-werkenmetdeatlasenkaartsoorten"><span class="nm">Werken met de atlas en kaartsoorten</span></a></li></ul></section><section class="wp blue"><h2>Basisboek klas 1 en klas 2 </h2><ul><li><a href="#aardrijkskunde-basisboekklas1enklas2-h1vaardighedenb1tmb36"><span class="nm">H1 Vaardigheden B1 t/m B36</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h2weerenklimaatb37tmb70"><span class="nm">H2 Weer en klimaat B37 t/m B70</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h3systeemaardeb71tmb122"><span class="nm">H3 Systeem Aarde B71 t/m B122</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h4actieveaardeb93tmb122"><span class="nm">H4 Actieve aarde B93 t/m B122</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h5duurzaamheidb123tmb144"><span class="nm">H5 Duurzaamheid B123 t/m B144</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h6bevolkingmigratieencultuurb145totenmetb170"><span class="nm">H6 Bevolking, migratie en cultuur B145 tot en met B170</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h7stedelijkeenlandelijkeomgevingb171tmb194"><span class="nm">H7 Stedelijke en landelijke omgeving B171 t/m B194</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h8werkeninrichtingb195tmb225"><span class="nm">H8 Werk en inrichting B195 t/m B225</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h9ontwikkelingspeilb226tmb250"><span class="nm">H9 Ontwikkelingspeil B226 t/m B250</span></a></li><li><a href="#aardrijkskunde-basisboekklas1enklas2-h10globaliseringb251tmb274"><span class="nm">H10 Globalisering B251 t/m B274</span></a></li></ul></section><section class="wp blue"><h2>Klas 1</h2><ul><li><a href="#aardrijkskunde-klas1-periode2atlasenkaartvaardigheden"><span class="nm">Australië</span></a></li><li><a href="#aardrijkskunde-klas1-periode4"><span class="nm">Klimaat en landschap</span></a></li><li><a href="#aardrijkskunde-klas1-periode2"><span class="nm">Natuurrampen</span></a></li><li><a href="#aardrijkskunde-klas1-periode3"><span class="nm">Nederland</span></a></li><li><a href="#aardrijkskunde-klas1-vaardigheden"><span class="nm">Vaardigheden</span></a></li></ul></section><section class="wp blue"><h2>Klas 2</h2><ul><li><a href="#aardrijkskunde-klas2-middellandsezeeendogeneenexogeneprocessen"><span class="nm">Het Midden-Oosten</span></a></li><li><a href="#aardrijkskunde-klas2-hetverenigdkoninkrijk"><span class="nm">Het Verenigd Koninkrijk</span></a></li><li><a href="#aardrijkskunde-klas2-periode3"><span class="nm">Klimaatverandering Nederland</span></a></li><li><a href="#aardrijkskunde-klas2-europa"><span class="nm">Onderzoek doen</span></a></li><li><a href="#aardrijkskunde-klas2-overig"><span class="nm">Overig</span></a></li><li><a href="#aardrijkskunde-klas2-periode220222023"><span class="nm">Van de bergen naar de zee</span></a></li><li><a href="#aardrijkskunde-klas2-periode4"><span class="nm">Waanzinnig China</span></a></li></ul></section><section class="wp blue"><h2>Klas 3</h2><ul><li><a href="#aardrijkskunde-klas3-eenkwetsbareplaneet"><span class="nm">Een kwetsbare planeet</span></a></li><li><a href="#aardrijkskunde-klas3-periode3of4india"><span class="nm">India</span></a></li><li><a href="#aardrijkskunde-klas3-voorlichtingbovenbouw"><span class="nm">Voorlichting bovenbouw</span></a></li></ul></section><section class="wp blue"><h2>Klas 4</h2><ul><li><a href="#aardrijkskunde-klas4-globalisering"><span class="nm">Globalisering</span></a></li><li><a href="#aardrijkskunde-klas4-systeemaarde"><span class="nm">Systeem aarde</span></a></li><li><a href="#aardrijkskunde-klas4-verdelingsvraagstuk"><span class="nm">Verdelingsvraagstuk</span></a></li></ul></section><section class="wp blue"><h2>Klas 5</h2><ul><li><a href="#aardrijkskunde-klas5-examenvoorbereiding"><span class="nm">Examenvoorbereiding </span></a></li><li><a href="#aardrijkskunde-klas5-periode1fysischgeografischveldwerkdoorn"><span class="nm">Periode 1 Fysisch-geografisch veldwerk Doorn</span></a></li><li><a href="#aardrijkskunde-klas5-periode2zuidamerika"><span class="nm">Periode 2 Zuid-Amerika</span></a></li><li><a href="#aardrijkskunde-klas5-periode3woneninnederland"><span class="nm">Periode 3 Wonen in Nederland</span></a></li><li><a href="#aardrijkskunde-klas5-periode4klimaatverandering"><span class="nm">Periode 4 Klimaatverandering</span></a></li></ul></section><section class="wp blue"><h2>Klas 6</h2><ul><li><a href="#aardrijkskunde-klas6-examentraining"><span class="nm">Examentraining</span></a></li><li><a href="#aardrijkskunde-klas6-periode2systeemaarde"><span class="nm">Periode 1 systeem aarde</span></a></li><li><a href="#aardrijkskunde-klas6-periode1globaliseringleefomgevingnederland"><span class="nm">Periode 2 globalisering &amp; leefomgeving Nederland</span></a></li><li><a href="#aardrijkskunde-klas6-periode3zuidamerika"><span class="nm">Periode 3 Zuid-Amerika, globalisering, systeem aarde</span></a></li></ul></section><section class="wp blue"><h2>Leerstof Basisboek</h2><ul><li><a href="#aardrijkskunde-leerstofbasisboek-h1vaardigheden"><span class="nm">H1 vaardigheden B1 t/m B41</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h2weerenklimaat"><span class="nm">H2 weer en klimaat B42 t/m B74</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h3systeemaarde"><span class="nm">H3 systeem aarde B75 t/m B96</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h4actieveaarde"><span class="nm">H4 actieve aarde B97 t/m B124</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h5duurzaamheid"><span class="nm">H5 duurzaamheid B125 t/m B147</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h6bevolkingmigratieencultuur"><span class="nm">H6 bevolking, migratie en cultuur  B148 t/m B170</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h7stedelijkeenlandelijkeomgeving"><span class="nm">H7 stedelijke en landelijke omgeving B171 t/m B192</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h8mensenenhunactiviteiten"><span class="nm">H8 mensen en hun activiteiten B193 t/m B222</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h9ontwikkelingspeil"><span class="nm">H9 ontwikkelingspeil B223 t/m B246</span></a></li><li><a href="#aardrijkskunde-leerstofbasisboek-h10globalisering"><span class="nm">H10 globalisering B247 t/m B269</span></a></li></ul></section><section class="wp blue"><h2>Maatwerklessen aardrijkskunde &amp; meer </h2><ul><li><a href="#aardrijkskunde-maatwerklessenaardrijkskundemeer-periode2"><span class="nm">Periode 2 </span></a></li><li><a href="#aardrijkskunde-maatwerklessenaardrijkskundemeer-periode3"><span class="nm">Periode 3 </span></a></li></ul></section><section class="wp blue"><h2>Vaardigheden</h2><ul><li><a href="#aardrijkskunde-vaardigheden-basisvaardigheden"><span class="nm">Basisvaardigheden</span></a></li><li><a href="#aardrijkskunde-vaardigheden-dimensiesenschaalniveaus"><span class="nm">Dimensies en schaalniveaus</span></a></li><li><a href="#aardrijkskunde-vaardigheden-kaartgebruik"><span class="nm">Kaartgebruik</span></a></li><li><a href="#aardrijkskunde-vaardigheden-lerenleren"><span class="nm">Leren leren</span></a></li><li><a href="#aardrijkskunde-vaardigheden-meningvorming"><span class="nm">Meningvorming</span></a></li><li><a href="#aardrijkskunde-vaardigheden-onderzoekdoen"><span class="nm">Onderzoek doen</span></a></li><li><a href="#aardrijkskunde-vaardigheden-presenteren"><span class="nm">Presenteren</span></a></li><li><a href="#aardrijkskunde-vaardigheden-rekenenmetaardrijkskunde"><span class="nm">Rekenen met aardrijkskunde</span></a></li></ul></section></div></div>
 <div class="view" id="v-biologie" data-title="Biologie BB" data-crumb="Biologie BB" data-sp="https://coornhert.sharepoint.com/sites/liber/Biologie"><h3 class="sec">Studiewijzers</h3><div class="colsN"><section class="wp blue"><h2>Klas 4</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/Leerjaar%204/Studiewijzer%20klas%204%20-%20kwartaal%201%20-%202026-2027.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 4 - kwartaal 1 - 2026-2027</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/Leerjaar%204/Studiewijzer%20klas%204%20-%20kwartaal%202%20-%202026-2027.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 4 - kwartaal 2 - 2026-2027</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 5</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/Leerjaar%205/Studiewijzer%20klas%205%20periode%201%202026-2027.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 5 periode 1 2026-2027</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/Leerjaar%205/Studiewijzer%20klas%205%20periode%202%202026-2027.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 5 periode 2 2026-2027</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 6</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/Leerjaar%206/Studiewijzer%20klas%206%20-%20kwartaal%201%20-%202026-2027.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 6 - kwartaal 1 - 2026-2027</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/Leerjaar%206/Studiewijzer%20klas%206%20-%20kwartaal%202%20-%202026-2027.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 6 - kwartaal 2 - 2026-2027</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>PTA biologie schooljaar 2026-2027</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/PTA%20biologie%20schooljaar%202026-2027/PTA%20biologie%20klas%204_20262027.pdf" target="_blank" rel="noopener"><span class=nm>PTA biologie klas 4 20262027</span><span class="ft pdf">pdf</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/PTA%20biologie%20schooljaar%202026-2027/PTA%20biologie%20klas%205_20262027.pdf" target="_blank" rel="noopener"><span class=nm>PTA biologie klas 5 20262027</span><span class="ft pdf">pdf</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/Biologie/Vakinhoud/PTA%20biologie%20schooljaar%202026-2027/PTA%20Biologie%20klas%206_20262027.pdf" target="_blank" rel="noopener"><span class=nm>PTA Biologie klas 6 20262027</span><span class="ft pdf">pdf</span></a></li></ul></section></div><h3 class="sec">Modules</h3><div class="colsN mods"><section class="wp blue"><h2>Afweer</h2><ul><li><a href="#biologie-afweer-afweerbijdonatieentransplantatie"><span class="nm">Afweer bij donatie en transplantatie</span></a></li><li><a href="#biologie-afweer-allergie"><span class="nm">Allergie</span></a></li><li><a href="#biologie-afweer-immuunsysteem"><span class="nm">Immuunsysteem</span></a></li><li><a href="#biologie-afweer-microorganismen"><span class="nm">Micro-organismen</span></a></li><li><a href="#biologie-afweer-barrires"><span class="nm">Overzicht natuurlijke afweer bij mensen</span></a></li></ul></section><section class="wp blue"><h2>Cellen, weefsels en organen</h2><ul><li><a href="#biologie-cellenweefselsenorganen-celcyclus"><span class="nm">Celcyclus</span></a></li><li><a href="#biologie-cellenweefselsenorganen-cellen"><span class="nm">Cellen</span></a></li><li><a href="#biologie-cellenweefselsenorganen-introductiecellenweefselsenorganen"><span class="nm">Introductie cellen, weefsels en organen</span></a></li><li><a href="#biologie-cellenweefselsenorganen-microscopie"><span class="nm">Microscopie</span></a></li></ul></section><section class="wp blue"><h2>Dissimilatie en (koolstof)assimilatie</h2><ul><li><a href="#biologie-dissimilatieenkoolstofassimilatie-assimilatie"><span class="nm">Assimilatie</span></a></li><li><a href="#biologie-dissimilatieenkoolstofassimilatie-dissimilatie"><span class="nm">Dissimilatie</span></a></li></ul></section><section class="wp blue"><h2>DNA, genetica en erfelijkheid</h2><ul><li><a href="#biologie-geneticaenerfelijkheid-overzichtdnaerfelijkheidh3enh7"><span class="nm">1. Overzicht DNA &amp; Erfelijkheid</span></a></li><li><a href="#biologie-geneticaenerfelijkheid-dnarnaeneiwitsynthese"><span class="nm">2. DNA, RNA en eiwitsynthese</span></a></li><li><a href="#biologie-geneticaenerfelijkheid-erfelijkheid"><span class="nm">3. Erfelijkheid</span></a></li><li><a href="#biologie-geneticaenerfelijkheid-biotechnologie"><span class="nm">4. Biotechnologie</span></a></li><li><a href="#biologie-geneticaenerfelijkheid-populatiegenetica"><span class="nm">5. Populatiegenetica</span></a></li><li><a href="#biologie-geneticaenerfelijkheid-celcyclus"><span class="nm">Celcyclus</span></a></li></ul></section><section class="wp blue"><h2>Ecologie</h2><ul><li><a href="#biologie-ecologie-dynamiek"><span class="nm">Dynamiek</span></a></li><li><a href="#biologie-ecologie-energiestromenenkringlopen"><span class="nm">Energiestromen en kringlopen</span></a></li><li><a href="#biologie-ecologie-naamgevingsoorten"><span class="nm">Naamgeving soorten</span></a></li><li><a href="#biologie-ecologie-organisatieniveausecologie"><span class="nm">Organisatieniveaus ecologie</span></a></li><li><a href="#biologie-ecologie-poecologie"><span class="nm">PO Ecologie</span></a></li><li><a href="#biologie-ecologie-soortvorming"><span class="nm">Soortvorming</span></a></li></ul></section><section class="wp blue"><h2>Ethologie</h2><ul><li><a href="#biologie-ethologie-gedragvanmensendier"><span class="nm">Gedrag van mens en dier</span></a></li><li><a href="#biologie-ethologie-poethologie"><span class="nm">PO Ethologie</span></a></li></ul></section><section class="wp blue"><h2>Evolutie</h2><ul><li><a href="#biologie-evolutie-evolutietheorie"><span class="nm">Evolutietheorie</span></a></li><li><a href="#biologie-evolutie-populatiegenetica"><span class="nm">Populatiegenetica</span></a></li></ul></section><section class="wp blue"><h2>Instandhouden organisme</h2><ul><li><a href="#biologie-instandhoudenorganisme-groei"><span class="nm">Groei</span></a></li><li><a href="#biologie-instandhoudenorganisme-homeostase"><span class="nm">Homeostase</span></a></li><li><a href="#biologie-instandhoudenorganisme-hormonen"><span class="nm">Hormonen</span></a></li><li><a href="#biologie-instandhoudenorganisme-stofwisseling"><span class="nm">Stofwisseling</span></a></li></ul></section><section class="wp blue"><h2>Leefstijl</h2><ul><li><a href="#biologie-leefstijl-voeding"><span class="nm">Voeding</span></a></li></ul></section><section class="wp blue"><h2>Onderbouw</h2><ul><li><a href="#biologie-onderbouw-dieren"><span class="nm">Dieren</span></a></li></ul></section><section class="wp blue"><h2>Orgaanstelsels</h2><ul><li><a href="#biologie-orgaanstelsels-ademhalingsstelsel"><span class="nm">Ademhalingsstelsel</span></a></li><li><a href="#biologie-orgaanstelsels-hartenbloedvatenstelsel"><span class="nm">Hart en bloedvatenstelsel</span></a></li><li><a href="#biologie-orgaanstelsels-spierstelsel"><span class="nm">Spierstelsel</span></a></li><li><a href="#biologie-orgaanstelsels-spijsverteringsstelsel"><span class="nm">Spijsverteringsstelsel</span></a></li><li><a href="#biologie-orgaanstelsels-uitscheidingsstelsel"><span class="nm">Uitscheidingsstelsel</span></a></li><li><a href="#biologie-orgaanstelsels-zenuwstelsel"><span class="nm">Zenuwstelsel</span></a></li><li><a href="#biologie-orgaanstelsels-zintuigen"><span class="nm">Zintuigen</span></a></li></ul></section><section class="wp blue"><h2>Planten</h2><ul><li><a href="#biologie-planten-anatomieplanten"><span class="nm">Anatomie planten</span></a></li><li><a href="#biologie-planten-processeninplanten"><span class="nm">Processen in planten</span></a></li><li><a href="#biologie-planten-voedingsgewassenkwekenonderextremeomstandigheden"><span class="nm">Voedingsgewassen kweken onder extreme omstandigheden</span></a></li></ul></section><section class="wp blue"><h2>Seksualiteit: gedrag en diversiteit</h2><ul><li><a href="#biologie-seksualiteitgedragendiversiteit-seksueelgedrag"><span class="nm">Seksueel gedrag</span></a></li><li><a href="#biologie-seksualiteitgedragendiversiteit-seksuelediversiteit"><span class="nm">Seksuele diversiteit</span></a></li></ul></section><section class="wp blue"><h2>Vaardigheden</h2><ul><li><a href="#biologie-vaardigheden-aanpaktoetsvragen"><span class="nm">Aanpak toetsvragen</span></a></li><li><a href="#biologie-vaardigheden-cevoorbereiding"><span class="nm">CE-voorbereiding</span></a></li><li><a href="#biologie-vaardigheden-communiceren"><span class="nm">Communiceren</span></a></li><li><a href="#biologie-vaardigheden-informatievaardigheden"><span class="nm">Informatievaardigheden</span></a></li><li><a href="#biologie-vaardigheden-modelvorming"><span class="nm">Modelvorming</span></a></li><li><a href="#biologie-vaardigheden-natuurwetenschappelijkinstrumentarium"><span class="nm">Natuurwetenschappelijk instrumentarium</span></a></li><li><a href="#biologie-vaardigheden-onderzoeken"><span class="nm">Onderzoeken</span></a></li><li><a href="#biologie-vaardigheden-ontwerpen"><span class="nm">Ontwerpen</span></a></li><li><a href="#biologie-vaardigheden-systeemdenken"><span class="nm">Systeemdenken</span></a></li><li><a href="#biologie-vaardigheden-toetsvoorbereiding"><span class="nm">Toetsvoorbereiding</span></a></li><li><a href="#biologie-vaardigheden-vormfunctiedenken"><span class="nm">Vorm-functie denken</span></a></li><li><a href="#biologie-vaardigheden-waarderenenoordelen"><span class="nm">Waarderen en oordelen</span></a></li></ul></section><section class="wp blue"><h2>Voortplanting en ontwikkeling</h2><ul><li><a href="#biologie-voortplantingenontwikkeling-embryonaleontwikkelingmens"><span class="nm">Embryonale ontwikkeling mens</span></a></li><li><a href="#biologie-voortplantingenontwikkeling-lichamelijkeontwikkelingmens"><span class="nm">Lichamelijke ontwikkeling mens</span></a></li><li><a href="#biologie-voortplantingenontwikkeling-ontstaangeslachtscellen"><span class="nm">Ontstaan geslachtscellen</span></a></li><li><a href="#biologie-voortplantingenontwikkeling-overig"><span class="nm">Overig</span></a></li><li><a href="#biologie-voortplantingenontwikkeling-overzichtvoortplanting"><span class="nm">Overzicht voortplanting</span></a></li><li><a href="#biologie-voortplantingenontwikkeling-voortplanting"><span class="nm">Voortplanting</span></a></li></ul></section></div></div>
 <div class="view" id="v-biologieob" data-title="Biologie OB" data-crumb="Biologie OB" data-sp="https://coornhert.sharepoint.com/sites/liber/BiologieOB"><h3 class="sec">Studiewijzers</h3><div class="colsN"><section class="wp blue"><h2>Klas 1</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/BiologieOB/Vakinhoud/Leerjaar%201/Studiewijzer%20klas%201%20-%20kwartaal%201%20%5B2026-2027%5D.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 1 - kwartaal 1 [2026-2027]</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/BiologieOB/Vakinhoud/Leerjaar%201/Studiewijzer%20klas%201%20-%20kwartaal%202%20%5B2026-2027%5D.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 1 - kwartaal 2 [2026-2027]</span><span class="ft doc">docx</span></a></li></ul></section><section class="wp blue"><h2>Klas 2</h2><ul><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/BiologieOB/Vakinhoud/Leerjaar%202/Studiewijzer%20klas%202%20-%20kwartaal%201%20%5B2026-2027%5D.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 2 - kwartaal 1 [2026-2027]</span><span class="ft doc">docx</span></a></li><li class="fr"><a href="https://coornhert.sharepoint.com/sites/liber/BiologieOB/Vakinhoud/Leerjaar%202/Studiewijzer%20klas%202%20-%20kwartaal%202%20%5B2026-2027%5D.docx?web=1" target="_blank" rel="noopener"><span class=nm>Studiewijzer klas 2 - kwartaal 2 [2026-2027]</span><span class="ft doc">docx</span></a></li></ul></section></div><h3 class="sec">Modules</h3><div class="colsN mods"><section class="wp blue"><h2>Modules</h2><ul><li><a href="#biologieob-9orgaanstelsels-anatomiefunctieenwerking"><span class="nm">Anatomie, functie en werking</span></a></li></ul></section><section class="wp blue"><h2>0. Biologie in het algemeen</h2><ul><li><a href="#biologieob-0biologieleervanhetleven-levenddoodoflevenloos"><span class="nm">Levend, dood of levenloos?</span></a></li><li><a href="#biologieob-0biologieleervanhetleven-levenscyclus"><span class="nm">Levenscyclus</span></a></li></ul></section><section class="wp blue"><h2>1. Organisatieniveaus</h2><ul><li><a href="#biologieob-organisatieniveaus-orgaanstelsels"><span class="nm">Orgaanstelsels</span></a></li><li><a href="#biologieob-organisatieniveaus-organisatieniveausalgemeen"><span class="nm">Organisatieniveaus: algemeen</span></a></li></ul></section><section class="wp blue"><h2>2. Vaardigheden</h2><ul><li><a href="#biologieob-2vaardigheden-microscopie"><span class="nm">Microscopie</span></a></li><li><a href="#biologieob-2vaardigheden-onderzoeken"><span class="nm">Onderzoeken</span></a></li><li><a href="#biologieob-2vaardigheden-mindmappenbijbiologie"><span class="nm">Studievaardigheden biologie</span></a></li><li><a href="#biologieob-2vaardigheden-tabellenengrafieken"><span class="nm">Tabellen en grafieken</span></a></li><li><a href="#biologieob-2vaardigheden-tekenvaardigheden"><span class="nm">Tekenvaardigheden</span></a></li></ul></section><section class="wp blue"><h2>3. Stevigheid en beweging</h2><ul><li><a href="#biologieob-3stevigheidenbeweging-beenderstelsel"><span class="nm">Beenderstelsel</span></a></li><li><a href="#biologieob-3stevigheidenbeweging-beweging"><span class="nm">Beweging</span></a></li><li><a href="#biologieob-3stevigheidenbeweging-leefwijzeenbouwplan"><span class="nm">Leefwijze en bouwplan</span></a></li><li><a href="#biologieob-3stevigheidenbeweging-spieren"><span class="nm">Spieren</span></a></li><li><a href="#biologieob-3stevigheidenbeweging-stevigheidenbeweging"><span class="nm">Stevigheid en beweging</span></a></li></ul></section><section class="wp blue"><h2>4. Waarnemen</h2><ul><li><a href="#biologieob-testwaarnemen-bouwenwerkinghersenen"><span class="nm">Bouw en werking hersenen</span></a></li><li><a href="#biologieob-testwaarnemen-bouwenwerkingenzintuigen"><span class="nm">Bouw en werking zintuigen</span></a></li><li><a href="#biologieob-testwaarnemen-practicumwaarnemen"><span class="nm">Practicum Waarnemen</span></a></li><li><a href="#biologieob-testwaarnemen-prikkelsenimpulsen"><span class="nm">Waarnemen: zintuigen in het algemeen</span></a></li></ul></section><section class="wp blue"><h2>5. Ethologie</h2><ul><li><a href="#biologieob-5ethologie-gedragaanleren"><span class="nm">Gedrag aanleren</span></a></li><li><a href="#biologieob-5ethologie-gedragbestuderen"><span class="nm">Gedrag bestuderen</span></a></li><li><a href="#biologieob-5ethologie-groepsgedrag"><span class="nm">Groepsgedrag</span></a></li></ul></section><section class="wp blue"><h2>6. Planten</h2><ul><li><a href="#biologieob-6planten-anatomieplant"><span class="nm">Bouw en groei van planten</span></a></li><li><a href="#biologieob-6planten-groeiplant"><span class="nm">Groei plant</span></a></li><li><a href="#biologieob-6planten-voortplantingbijplanten"><span class="nm">Voortplanting bij planten</span></a></li></ul></section><section class="wp blue"><h2>7. Ecologie</h2><ul><li><a href="#biologieob-7ecologie-biodiversiteit"><span class="nm">Biodiversiteit</span></a></li><li><a href="#biologieob-7ecologie-kringlopen"><span class="nm">Kringlopen</span></a></li><li><a href="#biologieob-7ecologie-natuurinjeomgeving"><span class="nm">Natuur in je omgeving</span></a></li></ul></section><section class="wp blue"><h2>8. Voeding</h2><ul><li><a href="#biologieob-8voeding-bestanddelenvoeding"><span class="nm">Bestanddelen voeding</span></a></li></ul></section><section class="wp blue"><h2>10. Gezondheid en leefstijl</h2><ul><li><a href="#biologieob-10gezondheidenleefstijl-gezondblijven"><span class="nm">Gezond blijven</span></a></li><li><a href="#biologieob-10gezondheidenleefstijl-gezondworden"><span class="nm">Gezond worden</span></a></li><li><a href="#biologieob-10gezondheidenleefstijl-tumoren"><span class="nm">Ziektes</span></a></li></ul></section><section class="wp blue"><h2>11. Evolutie</h2><ul><li><a href="#biologieob-11evolutie-aanpassingenbijdierenenplanten"><span class="nm">Aanpassingen bij dieren en planten</span></a></li><li><a href="#biologieob-11evolutie-evolutietheorie"><span class="nm">Evolutietheorie</span></a></li></ul></section><section class="wp blue"><h2>12. Voortplanting en ontwikkeling</h2><ul><li><a href="#biologieob-12voortplanting-embryonaleontwikkelingmens"><span class="nm">Embryonale ontwikkeling mens</span></a></li><li><a href="#biologieob-12voortplanting-erfelijkheid"><span class="nm">Erfelijkheid</span></a></li><li><a href="#biologieob-12voortplanting-lichamelijkeontwikkelingmens"><span class="nm">Lichamelijke ontwikkeling mens</span></a></li><li><a href="#biologieob-12voortplanting-voortplaning"><span class="nm">Voortplanting</span></a></li></ul></section><section class="wp blue"><h2>13. Seksualiteit</h2><ul><li><a href="#biologieob-13seksualiteit-relaties"><span class="nm">Relaties</span></a></li><li><a href="#biologieob-13seksualiteit-seksueelgedrag"><span class="nm">Seksueel gedrag</span></a></li></ul></section></div></div>
@@ -1343,22 +1354,389 @@ Link naar de uitlegfilmpjes van module Go3</span></span><span class=ext>↗</spa
 <script>
 {
 const views=[...document.querySelectorAll('.view')], title=document.getElementById('title'), crumb=document.getElementById('crumb'), spl=document.getElementById('spl'), menu=document.getElementById('menu');
+const homeModules=document.querySelector('#v-home .side');
+if(homeModules)homeModules.remove();
+const subjectList=document.querySelector('#v-home .tiles');
+if(subjectList)[...subjectList.children].sort((a,b)=>a.querySelector('b').textContent.trim().localeCompare(b.querySelector('b').textContent.trim(),'nl')).forEach(item=>subjectList.appendChild(item));
+const sharepointHome='https://coornhert.sharepoint.com/sites/liber';
 const byId=id=>document.getElementById('v-'+id);
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function linkStudyGuideFolders(subject){
+  const heading=[...subject.querySelectorAll('h3.sec')].find(item=>item.textContent.trim()==='Studiewijzers');
+  const basePath=new URL(subject.dataset.sp,location.href).pathname.replace(/\/$/,'');
+  const foldersByTitle=new Map(), foldersByClass=new Map();
+  function remember(map,key,href){
+    if(!map.has(key))map.set(key,new Set());
+    map.get(key).add(href);
+  }
+  function classNumber(value){
+    const germanClass=value.match(/^Klasse\s*(10|11|12)\b/i);
+    if(germanClass)return String(Number(germanClass[1])-6);
+    const match=value.match(/^(?:(?:Klas|Leerjaar)\s*([1-6])\b|([1-6])(?:e|de)?\s*Klas\b)/i);
+    return match&&(match[1]||match[2]);
+  }
+  function linkTitle(title,href,isStudyGuide){
+    if(title.querySelector('a'))return;
+    const link=document.createElement('a');
+    link.href=href;link.target='_blank';link.rel='noopener';
+    link.title=(isStudyGuide?'Open de studiewijzermap voor ':'Open de map voor ')+title.textContent.trim();
+    link.textContent=title.textContent.trim();
+    title.replaceChildren(link);
+  }
+  if(heading&&heading.nextElementSibling){
+    heading.nextElementSibling.querySelectorAll('.wp').forEach(section=>{
+      const title=section.querySelector('h2');
+      if(!title||!/^(?:(?:Klas|Klasse|Leerjaar)\s*\d+|\d+(?:e|de)?\s*Klas)/i.test(title.textContent.trim()))return;
+      const links=[...section.querySelectorAll('li.fr a[href^="https://coornhert.sharepoint.com/"]')];
+      if(!links.length)return;
+      const urls=links.map(link=>new URL(link.href)), origin=urls[0].origin;
+      if(urls.some(url=>url.origin!==origin))return;
+      let common=urls[0].pathname.split('/').slice(0,-1);
+      urls.slice(1).forEach(url=>{
+        const parts=url.pathname.split('/').slice(0,-1);
+        let i=0;
+        while(i<common.length&&i<parts.length&&common[i]===parts[i])i++;
+        common=common.slice(0,i);
+      });
+      const base=basePath.split('/');
+      if(common.length<=base.length||base.some((part,i)=>common[i]!==part))return;
+      const href=origin+common.join('/'), name=title.textContent.trim().toLowerCase().replace(/\s+/g,' ');
+      remember(foldersByTitle,name,href);
+      const number=classNumber(name);
+      if(number)remember(foldersByClass,number,href);
+      linkTitle(title,href,true);
+    });
+  }
+  subject.querySelectorAll('.wp h2').forEach(title=>{
+    if(title.querySelector('a'))return;
+    const name=title.textContent.trim().toLowerCase().replace(/\s+/g,' ');
+    const exact=foldersByTitle.get(name), number=classNumber(name), byClass=number&&foldersByClass.get(number);
+    const matches=exact||byClass;
+    if(matches&&matches.size===1){linkTitle(title,[...matches][0],true);return}
+    const section=title.closest('.wp'), moduleLinks=section?[...section.querySelectorAll('a[href^="#"]')]:[];
+    const urls=moduleLinks.map(link=>byId(link.getAttribute('href').slice(1))).filter(view=>view&&view.dataset.sp).map(view=>new URL(view.dataset.sp,location.href));
+    if(!urls.length||urls.some(url=>url.origin!==urls[0].origin))return;
+    let common=urls[0].pathname.split('/').slice(0,-1);
+    urls.slice(1).forEach(url=>{
+      const parts=url.pathname.split('/').slice(0,-1);
+      let i=0;
+      while(i<common.length&&i<parts.length&&common[i]===parts[i])i++;
+      common=common.slice(0,i);
+    });
+    const base=basePath.split('/');
+    if(common.length>base.length&&base.every((part,i)=>common[i]===part))linkTitle(title,urls[0].origin+common.join('/'),false);
+    const moduleYear=classNumber(name);
+    if(moduleYear&&title.querySelector('a'))remember(foldersByClass,moduleYear,title.querySelector('a').href);
+  });
+  return foldersByClass;
+}
+function addModuleCategoryViews(subject,subjectId,main){
+  const catalog=subject.querySelector('.mods');
+  if(!catalog)return;
+  const list=document.createElement('div');
+  list.className='category-list';
+  let index=0;
+  [...catalog.children].forEach(group=>{
+    if(!group.matches('.wp'))return;
+    const heading=group.querySelector('h2'), sourceList=group.querySelector('ul');
+    if(!heading)return;
+    const label=heading.textContent.trim();
+    if(!label)return;
+    const sourceLinks=sourceList?[...sourceList.children].map(item=>item.querySelector('a')).filter(Boolean):[];
+    const geographyKlas2=subjectId==='aardrijkskunde'&&/^Klas\s*2$/i.test(label);
+    const geographyKlas4=subjectId==='aardrijkskunde'&&/^Klas\s*4$/i.test(label);
+    if(label.toLowerCase()==='modules'){
+      if(subjectId==='grieks'){
+        const folders=new Map(), directLinks=[];
+        sourceLinks.forEach(sourceLink=>{
+          const href=sourceLink.getAttribute('href');
+          const targetView=href&&href.charAt(0)==='#'?byId(href.slice(1)):null;
+          const crumbs=targetView&&targetView.dataset.crumb.split(' › ');
+          if(targetView&&crumbs.length>2&&crumbs[0]===subject.dataset.title){
+            const folder=crumbs[crumbs.length-2];
+            if(!folders.has(folder))folders.set(folder,[]);
+            folders.get(folder).push({sourceLink,targetView});
+          }else directLinks.push(sourceLink);
+        });
+        let folderIndex=0;
+        folders.forEach((folderItems,folder)=>{
+          const folderId=subjectId+'-folder-'+folderIndex++;
+          const folderLink=document.createElement('a'), folderName=document.createElement('b');
+          folderLink.className='tile';folderLink.href='#'+folderId;folderName.textContent=folder;
+          folderLink.appendChild(folderName);list.appendChild(folderLink);
+          const folderView=document.createElement('div'), folderSection=document.createElement('section'), folderHeading=document.createElement('h2'), folderList=document.createElement('ul');
+          folderView.className='view';folderView.id='v-'+folderId;
+          folderView.dataset.title=folder;folderView.dataset.crumb=subject.dataset.title+' › '+folder;
+          folderView.dataset.parent=subjectId;folderView.dataset.activeCrumb=folderId;
+          const folderUrl=new URL(folderItems[0].targetView.dataset.sp,location.href);
+          folderUrl.pathname=folderUrl.pathname.replace(/\/[^/]+$/,'');
+          folderView.dataset.sp=folderUrl.href;
+          folderSection.className='wp section-bar';folderHeading.textContent=folder;folderHeading.id=folderId;
+          folderItems.forEach(item=>{
+            const sourceItem=item.sourceLink.closest('li');
+            if(sourceItem)folderList.appendChild(sourceItem.cloneNode(true));
+          });
+          folderSection.append(folderHeading,folderList);folderView.appendChild(folderSection);
+          main.appendChild(folderView);views.push(folderView);
+        });
+        directLinks.forEach(sourceLink=>{
+          const link=document.createElement('a'), name=document.createElement('b');
+          link.className='tile';link.href=sourceLink.getAttribute('href');
+          if(sourceLink.target)link.target=sourceLink.target;
+          if(sourceLink.rel)link.rel=sourceLink.rel;
+          name.textContent=(sourceLink.querySelector('.nm')||sourceLink).textContent.trim();
+          link.appendChild(name);list.appendChild(link);
+        });
+        return;
+      }
+      sourceLinks.forEach(sourceLink=>{
+        const link=document.createElement('a'), name=document.createElement('b');
+        link.className='tile';link.href=sourceLink.getAttribute('href');
+        if(sourceLink.target)link.target=sourceLink.target;
+        if(sourceLink.rel)link.rel=sourceLink.rel;
+        name.textContent=(sourceLink.querySelector('.nm')||sourceLink).textContent.trim();
+        link.appendChild(name);list.appendChild(link);
+      });
+      return;
+    }
+    let categoryId=subjectId+'-modulecategory-'+index++;
+    while(document.getElementById('v-'+categoryId))categoryId=subjectId+'-modulecategory-'+index++;
+    const link=document.createElement('a'), name=document.createElement('b');
+    link.className='tile';link.href='#'+categoryId;
+    name.textContent=label;link.appendChild(name);list.appendChild(link);
+    const categoryView=document.createElement('div'), section=document.createElement('section'), title=document.createElement('h2');
+    categoryView.className='view';categoryView.id='v-'+categoryId;
+    categoryView.dataset.title=label;categoryView.dataset.crumb=subject.dataset.title+' › '+label;
+    categoryView.dataset.parent=subjectId;categoryView.dataset.sp=subject.dataset.sp;categoryView.dataset.activeCrumb=categoryId;
+    section.className='wp section-bar';title.textContent=label;
+    title.id=categoryId;
+    section.appendChild(title);
+    const topicList=geographyKlas4&&sourceList?document.createElement('div'):null;
+    if(topicList){topicList.className='category-list';section.appendChild(topicList)}
+    else if(sourceList&&!geographyKlas2){
+      const fileList=document.createElement('ul');
+      [...sourceList.children].forEach(item=>{
+        const sourceLink=item.querySelector('a');
+        const href=sourceLink&&sourceLink.getAttribute('href');
+        const targetView=href&&href.charAt(0)==='#'?byId(href.slice(1)):null;
+        const files=targetView?[...targetView.querySelectorAll('li.fr a[href]')]:[];
+        if(files.length===1){
+          const fileItem=document.createElement('li'), fileLink=files[0].cloneNode(true);
+          const fileName=fileLink.querySelector('.nm');
+          if(fileName)fileName.textContent=(sourceLink.querySelector('.nm')||sourceLink).textContent.trim();
+          fileItem.appendChild(fileLink);fileList.appendChild(fileItem);
+        }else if(files.length>1){
+          files.forEach(file=>{
+            const fileItem=document.createElement('li');
+            fileItem.appendChild(file.cloneNode(true));fileList.appendChild(fileItem);
+          });
+        }else fileList.appendChild(item.cloneNode(true));
+      });
+      section.appendChild(fileList);
+    }
+    categoryView.appendChild(section);main.appendChild(categoryView);views.push(categoryView);
+    if(sourceList&&geographyKlas2){
+      sourceLinks.forEach(sourceLink=>{
+        const href=sourceLink.getAttribute('href');
+        const moduleView=href&&href.charAt(0)==='#'?byId(href.slice(1)):null;
+        const files=moduleView?[...moduleView.querySelectorAll('li.fr a[href]')]:[];
+        const topicSection=document.createElement('section'), topicHeading=document.createElement('h2'), fileList=document.createElement('ul');
+        topicSection.className='wp section-bar';
+        topicHeading.textContent=moduleView?moduleView.dataset.title:(sourceLink.querySelector('.nm')||sourceLink).textContent.trim();
+        topicSection.appendChild(topicHeading);
+        files.filter(file=>!/elevator\s*pitch/i.test(file.textContent)).forEach(file=>{
+          const fileItem=document.createElement('li');fileItem.appendChild(file.cloneNode(true));fileList.appendChild(fileItem);
+        });
+        if(fileList.children.length)topicSection.appendChild(fileList);
+        else if(!files.length){
+          const moduleItem=sourceLink.closest('li');
+          if(moduleItem)topicSection.appendChild(moduleItem.cloneNode(true));
+        }
+        categoryView.appendChild(topicSection);
+      });
+    }
+    if(sourceList&&geographyKlas4){
+      let topicIndex=0;
+      sourceLinks.forEach(sourceLink=>{
+        const href=sourceLink.getAttribute('href');
+        const moduleView=href&&href.charAt(0)==='#'?byId(href.slice(1)):null;
+        if(!moduleView)return;
+        const topicTitle=moduleView.dataset.title;
+        if(/^Verdelingsvraagstuk$/i.test(topicTitle)){
+          const directSection=document.createElement('section'), directHeading=document.createElement('h2'), fileList=document.createElement('ul');
+          directSection.className='wp section-bar';directHeading.textContent=topicTitle;
+          moduleView.querySelectorAll('li.fr a[href]').forEach(file=>{
+            const fileItem=document.createElement('li');fileItem.appendChild(file.cloneNode(true));fileList.appendChild(fileItem);
+          });
+          directSection.append(directHeading,fileList);categoryView.appendChild(directSection);
+          return;
+        }
+        let topicId=subjectId+'-klas4-topic-'+topicIndex++;
+        while(document.getElementById('v-'+topicId))topicId=subjectId+'-klas4-topic-'+topicIndex++;
+        const topicLink=document.createElement('a'), topicName=document.createElement('b');
+        topicLink.className='tile';topicLink.href='#'+topicId;topicName.textContent=topicTitle;
+        topicLink.appendChild(topicName);topicList.appendChild(topicLink);
+        const topicView=document.createElement('div'), topicSection=document.createElement('section'), topicHeading=document.createElement('h2'), groups=new Map();
+        topicView.className='view';topicView.id='v-'+topicId;
+        topicView.dataset.title=topicTitle;topicView.dataset.crumb=subject.dataset.title+' › Klas 4 › '+topicTitle;
+        topicView.dataset.parent=subjectId;topicView.dataset.sp=moduleView.dataset.sp;topicView.dataset.activeCrumb=topicId;
+        topicSection.className='wp section-bar';topicHeading.textContent=topicTitle;topicHeading.id=topicId;
+        topicSection.appendChild(topicHeading);topicView.appendChild(topicSection);
+        [...moduleView.querySelectorAll('li.fr a[href]')].forEach(file=>{
+          const fileName=(file.querySelector('.nm')||file).textContent.trim();
+          const paragraph=fileName.match(/^Paragraaf\s*([1-9])\./i);
+          let groupName;
+          if(paragraph)groupName='Paragraaf §'+paragraph[1];
+          else if(/toets|examentraining|oefentoets/i.test(fileName))groupName='Toetsen';
+          else if(/antwoord/i.test(fileName))groupName='Antwoorden';
+          else if(/opgave|opdracht|praktische opdracht|\bPO\b/i.test(fileName))groupName='Opdrachten';
+          else groupName='Lesmateriaal';
+          if(!groups.has(groupName))groups.set(groupName,[]);
+          groups.get(groupName).push(file);
+        });
+        const groupOrder=name=>{
+          const paragraph=name.match(/^Paragraaf §(\d+)$/);
+          if(paragraph)return Number(paragraph[1]);
+          return { 'Lesmateriaal':20,'Opdrachten':21,'Antwoorden':22,'Toetsen':23 }[name]||24;
+        };
+        [...groups.entries()].sort((a,b)=>groupOrder(a[0])-groupOrder(b[0])).forEach(([groupName,files],groupIndex)=>{
+          let groupId=topicId+'-section-'+groupIndex;
+          while(document.getElementById('v-'+groupId))groupId=topicId+'-section-'+(++groupIndex);
+          const groupLink=document.createElement('a'), groupLabel=document.createElement('b');
+          groupLink.className='tile';groupLink.href='#'+groupId;groupLabel.textContent=groupName;
+          groupLink.appendChild(groupLabel);topicSection.appendChild(groupLink);
+          const groupView=document.createElement('div'), groupSection=document.createElement('section'), groupHeading=document.createElement('h2'), fileList=document.createElement('ul');
+          groupView.className='view';groupView.id='v-'+groupId;
+          groupView.dataset.title=groupName;groupView.dataset.crumb=subject.dataset.title+' › Klas 4 › '+topicTitle+' › '+groupName;
+          groupView.dataset.parent=subjectId;groupView.dataset.sp=moduleView.dataset.sp;groupView.dataset.activeCrumb=groupId;
+          groupSection.className='wp section-bar';groupHeading.textContent=groupName;groupHeading.id=groupId;
+          files.forEach(file=>{
+            const fileItem=document.createElement('li');fileItem.appendChild(file.cloneNode(true));fileList.appendChild(fileItem);
+          });
+          groupSection.append(groupHeading,fileList);groupView.appendChild(groupSection);
+          main.appendChild(groupView);views.push(groupView);
+        });
+        main.appendChild(topicView);views.push(topicView);
+      });
+    }
+  });
+  catalog.replaceChildren(list);
+}
+function relocateMisfiledResources(){
+  const source=byId('aardrijkskunde-klas2-hetverenigdkoninkrijk');
+  const misplaced=source?[...source.querySelectorAll('li.fr')].filter(item=>/elevator\s*pitch/i.test(item.textContent)):[];
+  if(!misplaced.length)return;
+  const destination=views.find(view=>view.dataset.crumb==='Engels › 5. SPEAKING');
+  if(!destination){console.error('Kan Engels › 5. SPEAKING niet vinden voor de elevator-pitchbestanden.');return;}
+  const section=document.createElement('section'), heading=document.createElement('h2'), list=document.createElement('ul');
+  section.className='wp section-bar';heading.textContent='Elevator pitch';
+  misplaced.forEach(item=>{
+    const link=item.querySelector('a[href]');
+    if(link)list.appendChild(item.cloneNode(true));
+  });
+  section.append(heading,list);destination.appendChild(section);
+  document.querySelectorAll('.view[id^="v-aardrijkskunde"] li').forEach(item=>{
+    if(/elevator\s*pitch/i.test(item.textContent))item.remove();
+  });
+}
+function addDomainLinks(){
+  const sourceViews=views.slice(), main=document.querySelector('main');
+  sourceViews.forEach(subject=>{
+    if(subject.id==='v-home'||subject.id==='v-zoeken'||subject.dataset.parent||!subject.dataset.sp)return;
+    const foldersByClass=linkStudyGuideFolders(subject);
+    const subjectId=subject.id.slice(2), basePath=new URL(subject.dataset.sp,location.href).pathname.replace(/\/$/,'');
+    addModuleCategoryViews(subject,subjectId,main);
+    const related=sourceViews.filter(page=>page===subject||page.dataset.parent===subjectId), years=new Map(), modules=new Map();
+    function collect(href){
+      const url=new URL(href,location.href);
+      if(url.origin!=='https://coornhert.sharepoint.com'||!url.pathname.startsWith(basePath+'/'))return;
+      const parts=url.pathname.split('/');
+      const folder=parts.findIndex(part=>/^Leerjaar(?:%20|\s)?([1-6])$/i.test(part));
+      if(folder<0)return;
+      const year=parts[folder].match(/^Leerjaar(?:%20|\s)?([1-6])$/i)[1];
+      if(!years.has(year))years.set(year,url.origin+parts.slice(0,folder+1).join('/'));
+    }
+    related.forEach(page=>{
+      if(page.dataset.sp)collect(page.dataset.sp);
+      page.querySelectorAll('a[href^="https://coornhert.sharepoint.com/"]').forEach(a=>collect(a.href));
+      if(page===subject)return;
+      const crumbs=page.dataset.crumb.split(' › '), match=crumbs.length>1&&crumbs[1].match(/^Leerjaar\s*([1-6])$/i);
+      if(match){
+        if(!modules.has(match[1]))modules.set(match[1],[]);
+        modules.get(match[1]).push(page);
+      }
+    });
+    foldersByClass.forEach((folders,year)=>{
+      if(!years.has(year)&&folders.size===1)years.set(year,[...folders][0]);
+    });
+    const studyGuidesHeading=[...subject.querySelectorAll('h3.sec')].find(item=>item.textContent.trim()==='Studiewijzers');
+    if(studyGuidesHeading){
+      studyGuidesHeading.hidden=true;
+      if(studyGuidesHeading.nextElementSibling)studyGuidesHeading.nextElementSibling.hidden=true;
+    }
+    const section=document.createElement('section'), heading=document.createElement('h2'), tiles=document.createElement('div');
+    section.className='wp blue section-bar domain-section';
+    heading.textContent='Domeinen';
+    tiles.className='tiles';
+    [...years.entries()].sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([year,href])=>{
+      const yearModules=modules.get(year)||[];
+      const link=document.createElement('a'), label=document.createElement('b'), detail=document.createElement('span');
+      const yearId=subjectId+'-leerjaar'+year;
+      link.className='tile';link.href=yearModules.length?'#'+yearId:href;
+      if(!yearModules.length){link.target='_blank';link.rel='noopener'}
+      label.textContent='Leerjaar '+year;detail.textContent=yearModules.length?'Bekijk modules':'Open SharePoint-map';
+      link.append(label,detail);tiles.appendChild(link);
+      if(!yearModules.length)return;
+      const yearView=document.createElement('div'), moduleSection=document.createElement('section');
+      yearView.className='view';yearView.id='v-'+yearId;
+      yearView.dataset.title='Leerjaar '+year;
+      yearView.dataset.crumb=subject.dataset.title+' › Leerjaar '+year;
+      yearView.dataset.parent=subjectId;yearView.dataset.sp=href;
+      moduleSection.className='wp blue section-bar';
+      const moduleHeading=document.createElement('h2'), moduleTiles=document.createElement('div');
+      moduleHeading.textContent='Modules';moduleTiles.className='tiles';
+      yearModules.forEach(page=>{
+        const moduleLink=document.createElement('a'), moduleName=document.createElement('b'), moduleDetail=document.createElement('span');
+        moduleLink.className='tile';moduleLink.href='#'+page.id.slice(2);
+        moduleName.textContent=page.dataset.title;moduleDetail.textContent='Open module';
+        moduleLink.append(moduleName,moduleDetail);moduleTiles.appendChild(moduleLink);
+      });
+      moduleSection.append(moduleHeading,moduleTiles);
+      yearView.appendChild(moduleSection);main.appendChild(yearView);views.push(yearView);
+    });
+    section.appendChild(heading);
+    if(years.size)section.appendChild(tiles);
+    else{
+      const empty=document.createElement('p');empty.className='empty';empty.textContent='Geen leerjaarmappen beschikbaar in de index.';
+      section.appendChild(empty);
+    }
+    const modulesHeading=[...subject.querySelectorAll('h3.sec')].find(item=>item.textContent.trim()==='Modules');
+    if(modulesHeading)subject.insertBefore(section,modulesHeading);else subject.appendChild(section);
+  });
+}
 function show(){
   const h=location.hash.slice(1); const v=(h&&byId(h))||byId('home');
   views.forEach(x=>x.classList.toggle('on',x===v));
   title.textContent=v.dataset.title;
   let c='<a href="#">Liber</a>';
   if(v.dataset.parent){const p=byId(v.dataset.parent);c+='<b>›</b><a href="#'+v.dataset.parent+'">'+esc(p.dataset.title)+'</a>';
-    const rest=v.dataset.crumb.split(' › ').slice(1);rest.forEach(r=>c+='<b>›</b>'+esc(r));}
+    const parts=v.dataset.crumb.split(' › '), rest=parts.slice(1);rest.forEach((r,i)=>{
+      c+='<b>›</b>';
+      const target=views.find(view=>view.dataset.crumb===parts.slice(0,i+2).join(' › '));
+      const targetId=target?target.id.slice(2):(v.dataset.activeCrumb&&i===rest.length-1?v.dataset.activeCrumb:null);
+      c+=targetId?'<a href="#'+esc(targetId)+'">'+esc(r)+'</a>':esc(r);
+    });}
   else if(v.dataset.crumb){c+='<b>›</b>'+esc(v.dataset.crumb)}
   crumb.innerHTML=c;
-  spl.style.display=v.dataset.sp?'':'none'; if(v.dataset.sp)spl.href=v.dataset.sp;
+  spl.style.display='';
+  spl.href=v.dataset.sp||sharepointHome;
+  spl.textContent=v.dataset.sp?'Open in SharePoint ↗':'Inloggen bij SharePoint ↗';
   document.title=v.dataset.title==='Liber'?'Liber':v.dataset.title+' – Liber';
   menu.classList.remove('open'); window.scrollTo(0,0);
   if(v.id==='v-zoeken')setTimeout(()=>q.focus(),0);
 }
+addDomainLinks();
+relocateMisfiledResources();
 window.addEventListener('hashchange',show);
 document.getElementById('burger').addEventListener('click',ev=>{ev.stopPropagation();menu.classList.toggle('open')});
 document.addEventListener('click',ev=>{if(!menu.contains(ev.target))menu.classList.remove('open')});
