@@ -3,7 +3,8 @@
 Gebruik (vanuit de repo-map):
   python liber.py add <url> [--name "Weergavenaam"] [--dry-run]
   python liber.py missing <bestand-met-urls>      # één URL of serverpad per regel
-  python liber.py add-all <scanbestand> [--dry-run]  # alles uit een scan toevoegen (scan.bat)
+  python liber.py add-all <scanbestand> [--dry-run]  # scan verwerken: toevoegen en opruimen (scan.bat)
+  python liber.py remove <url> [--dry-run]        # één link weghalen
   python liber.py where <url>                     # laat zien waar een link terecht zou komen
 
 Zie CLAUDE.md voor de opbouw van index.html.
@@ -11,6 +12,7 @@ Zie CLAUDE.md voor de opbouw van index.html.
 import html
 import re
 import sys
+import unicodedata
 import urllib.parse
 
 INDEX = "index.html"
@@ -44,7 +46,10 @@ def server_path(url):
 
 
 def norm(url):
-    return server_path(url).rstrip("/").lower()
+    return unicodedata.normalize("NFC", server_path(url)).rstrip("/").lower()
+
+
+LIBS = ("Documenten", "Paginas", "Vakinhoud")
 
 
 def views(s):
@@ -202,10 +207,44 @@ def hrefs(s):
     return {norm(h) for h in re.findall(r'href="(https://coornhert\.sharepoint\.com[^"]*)"', s)}
 
 
+def remove_from(s, url):
+    """Haal de link naar url weg uit s. Geeft (nieuwe tekst, melding); gooit Refused."""
+    k = norm(url)
+    for m in re.finditer(r'<li class="fr"><a href="(https://coornhert\.sharepoint\.com[^"]*)"[^>]*>.*?</li>', s):
+        if norm(m.group(1)) != k:
+            continue
+        name = html.unescape(re.search(r"<span class=nm>(.*?)</span>", m.group(0)).group(1))
+        vstart = s.rindex('<div class="view" id="v-', 0, m.start())
+        vend = s.index("\n", m.start())
+        vid = re.match(r'<div class="view" id="v-([^"]+)"', s[vstart:]).group(1)
+        view = s[vstart:vend]
+        a, b = m.start() - vstart, m.end() - vstart
+        view = view[:a] + view[b:]
+        # leeg blok weghalen, teller van een insluitblok bijwerken
+        view = re.sub(r'<section class="wp [a-z]+"><h2>[^<]*</h2><ul></ul></section>', "", view)
+        view = re.sub(r'<details class="insl"[^>]*><summary>[^<]*<span>[^<]*</span></summary><ul></ul></details>', "", view)
+        blk = None
+        for d in re.finditer(r'<details class="insl".*?</details>', view):
+            if d.start() <= a <= d.end():
+                blk = d
+        if blk:
+            nb = re.sub(r"<span>· (\d+) ", lambda mm: f"<span>· {int(mm.group(1)) - 1} ", blk.group(0), count=1)
+            view = view[:blk.start()] + nb + view[blk.end():]
+        s2 = s[:vstart] + view + s[vend:]
+        s2 = re.sub(r"\((\d+) bestanden en pagina's",
+                    lambda mm: f"({int(mm.group(1)) - 1} bestanden en pagina's", s2, count=1)
+        return s2, f"#{vid}: {name}"
+    raise Refused("staat niet in de index")
+
+
 def read_scan(fn):
-    """Lees een scanbestand: URL's, regels 'SUBSITE <url>' en een kopregel
-    '# liber-scan sinds JJJJ-MM-DD, gemaakt JJJJ-MM-DD'."""
-    urls, subsites, made = [], [], None
+    """Lees een scanbestand. Regels:
+      # liber-scan sinds JJJJ-MM-DD, gemaakt JJJJ-MM-DD
+      <url>              gewijzigd of nieuw bestand
+      SUBSITE <url>      nieuwe subsite
+      INHOUD <weburl>    van deze subsite volgt de volledige bestandslijst
+      BESTAAT <url>      bestand dat nu in SharePoint staat (bij een INHOUD-subsite)"""
+    sc = dict(urls=[], subsites=[], inhoud=[], bestaat=[], made=None)
     with open(fn, encoding="utf-8-sig") as f:
         for line in f:
             u = line.strip()
@@ -213,19 +252,23 @@ def read_scan(fn):
                 continue
             if u.startswith("#"):
                 m = re.search(r"gemaakt (\d{4}-\d{2}-\d{2})", u)
-                made = m.group(1) if m else made
+                sc["made"] = m.group(1) if m else sc["made"]
             elif u.startswith("SUBSITE "):
-                subsites.append(u[8:].strip())
+                sc["subsites"].append(u[8:].strip())
+            elif u.startswith("INHOUD "):
+                sc["inhoud"].append(u[7:].strip())
+            elif u.startswith("BESTAAT "):
+                sc["bestaat"].append(u[8:].strip())
             else:
-                urls.append(u)
-    return urls, subsites, made
+                sc["urls"].append(u)
+    return sc
 
 
 def missing(fn):
     have = hrefs(read())
-    urls, subsites, _ = read_scan(fn)
+    sc = read_scan(fn)
     n = 0
-    for u in urls:
+    for u in sc["urls"] + sc["bestaat"]:
         if norm(u) not in have:
             print(server_path(u))
             n += 1
@@ -236,14 +279,46 @@ MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
            "augustus", "september", "oktober", "november", "december"]
 
 
+def dead_links(s, sc):
+    """Links in de INHOUD-subsites die niet meer in SharePoint staan.
+    Geeft (lijst van (web, href), lijst van geweigerde webs met reden)."""
+    exists = {norm(u) for u in sc["bestaat"]}
+    dead, held = [], []
+    for web in sc["inhoud"]:
+        w = norm(web)
+        v = next((v for v in views(s) if v[3] and norm(v[3]) == w), None)
+        if not v:
+            continue
+        line = s[v[0]:v[1]]
+        mine = [h for h in re.findall(r'<li class="fr"><a href="(https://coornhert\.sharepoint\.com[^"]*)"', line)
+                if any(norm(h).startswith(w + "/" + lib.lower() + "/") for lib in LIBS)]
+        gone = [h for h in mine if norm(h) not in exists]
+        if len(gone) > 5 and len(gone) > 0.3 * len(mine):
+            held.append(f"{server_path(web)}: {len(gone)} van {len(mine)} links zouden verdwijnen; niets weggehaald, controleer met de hand")
+            continue
+        dead += [(web, h) for h in gone]
+    return dead, held
+
+
 def add_all(fn, dry=False):
-    """Verwerk een scanbestand: voeg alle ontbrekende links toe en meld wat handwerk is."""
+    """Verwerk een scanbestand: dode links in gescande subsites weghalen, ontbrekende links
+    toevoegen, en melden wat handwerk is."""
     s = read()
-    urls, subsites, made = read_scan(fn)
-    have = hrefs(s)
+    sc = read_scan(fn)
     known = {norm(v[3]) for v in views(s) if v[3]}
-    added, refused, seen = [], [], set()
-    for u in urls:
+
+    removed, refused, added = [], [], []
+    dead, held = dead_links(s, sc)
+    for web, h in dead:
+        try:
+            s, msg = remove_from(s, h)
+            removed.append(msg)
+        except ValueError as e:
+            refused.append(f"{server_path(h)}\n      -> weghalen mislukt: {e}")
+
+    have = hrefs(s)
+    seen = set()
+    for u in sc["urls"] + sc["bestaat"]:
         k = norm(u)
         if k in have or k in seen:
             continue
@@ -255,25 +330,34 @@ def add_all(fn, dry=False):
             added.append(msg)
         except ValueError as e:
             refused.append(f"{server_path(u)}\n      -> {e}")
-    new_sites = sorted({server_path(u) for u in subsites if norm(u) not in known})
-    if added and made:
-        y, mo, d = (int(x) for x in made.split("-"))
+    new_sites = sorted({server_path(u) for u in sc["subsites"] if norm(u) not in known})
+    changed = added or removed
+    if changed and sc["made"]:
+        y, mo, d = (int(x) for x in sc["made"].split("-"))
         s = re.sub(r"stand \d{1,2} \w+ \d{4}\)", f"stand {d} {MAANDEN[mo - 1]} {y})", s, count=1)
 
-    print(f"Scanbestand: {len(urls)} gewijzigde bestanden" + (f" (scan van {made})" if made else ""))
+    print(f"Scanbestand: {len(sc['urls'])} gewijzigde bestanden, volledige inhoud van "
+          f"{len(sc['inhoud'])} subsites" + (f" (scan van {sc['made']})" if sc["made"] else ""))
     print(f"\nToegevoegd: {len(added)}")
     for a in added:
         print("  +", a)
+    print(f"\nWeggehaald (bestaat niet meer in SharePoint, bv. hernoemd of verwijderd): {len(removed)}")
+    for r in removed:
+        print("  -", r)
+    if held:
+        print(f"\nNiet opgeruimd (te veel tegelijk, controleer met de hand): {len(held)}")
+        for h in held:
+            print("  !", h)
     if refused:
-        print(f"\nNiet toegevoegd, met de hand doen of aan Claude vragen: {len(refused)}")
+        print(f"\nNiet gelukt, met de hand doen of aan Claude vragen: {len(refused)}")
         for r in refused:
             print("  !", r)
     if new_sites:
         print(f"\nNieuwe subsites (modules/domeinen) die nog niet in de index staan: {len(new_sites)}")
         for n in new_sites:
             print("  !", n)
-    if not added:
-        print("\nNiets nieuws; index.html is niet gewijzigd.")
+    if not changed:
+        print("\nNiets veranderd; index.html is niet gewijzigd.")
     elif dry:
         print("\n(dry-run, niets opgeslagen)")
     else:
@@ -287,6 +371,19 @@ def main(a):
         return add(a[1], name, "--dry-run" in a)
     if len(a) >= 2 and a[0] == "add-all":
         return add_all(a[1], "--dry-run" in a)
+    if len(a) >= 2 and a[0] == "remove":
+        s = read()
+        try:
+            s2, msg = remove_from(s, a[1])
+        except ValueError as e:
+            print("Niet weggehaald:", e)
+            return 2
+        print("Weggehaald:", msg)
+        if "--dry-run" in a:
+            print("(dry-run, niets opgeslagen)")
+        else:
+            write(s2)
+        return 0
     if len(a) == 2 and a[0] == "missing":
         return missing(a[1])
     if len(a) == 2 and a[0] == "where":

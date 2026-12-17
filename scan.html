@@ -22,12 +22,12 @@ button{font:inherit;font-size:13px;margin:8px 12px;padding:4px 10px;border:1px s
 <body>
 <main>
 <h1>Liber-noodindex bijwerken</h1>
-<p class="lead">Zoekt in SharePoint naar bestanden die sinds een datum nieuw of gewijzigd zijn, en zet ze daarna met <code>scan.bat</code> in de noodindex.</p>
+<p class="lead">Zoekt in SharePoint naar bestanden die sinds een datum nieuw of gewijzigd zijn, en werkt daarna met <code>scan.bat</code> de noodindex bij: nieuwe bestanden erbij, hernoemde en verwijderde bestanden in dezelfde modules eruit.</p>
 <ol>
 <li><b>Eenmalig:</b> sleep deze knop naar je bladwijzerbalk: <a class="bm" id="bm" href="#">Liber-scan</a></li>
 <li>Open <a href="https://coornhert.sharepoint.com/sites/liber" target="_blank" rel="noopener">coornhert.sharepoint.com/sites/liber</a> en log in met je Coornhert-account.</li>
 <li>Klik daar op de bladwijzer <b>Liber-scan</b>. Bevestig de datum (standaard: de dag van je vorige scan). Na een paar seconden downloadt de browser <code>liber-nieuw.txt</code>.</li>
-<li>Dubbelklik op <code>scan.bat</code> in de map <code>github\liber</code>. Die voegt de nieuwe bestanden toe en laat zien wat er is gebeurd.</li>
+<li>Dubbelklik op <code>scan.bat</code> in de map <code>github\liber</code>. Die voegt nieuwe bestanden toe, haalt links weg naar bestanden die in SharePoint hernoemd of verwijderd zijn, en laat zien wat er is gebeurd.</li>
 <li>Klopt het? Dubbelklik op <code>bijwerken.bat</code> om te publiceren.</li>
 </ol>
 <details>
@@ -67,6 +67,21 @@ button{font:inherit;font-size:13px;margin:8px 12px;padding:4px 10px;border:1px s
     return out;
   }
 
+  // Volledige bestandslijst van één subsite (Documenten, Paginas, Vakinhoud), of null bij een fout.
+  async function inventory(web) {
+    const out = [];
+    for (const lib of ['Documenten', 'Paginas', 'Vakinhoud']) {
+      const r = await fetch(web + "/_api/web/GetList('" + encodeURIComponent(web + '/' + lib) + "')/items"
+        + "?$select=FileRef,FSObjType&$top=5000", { headers: { accept: 'application/json;odata=nometadata' } });
+      if (r.status === 404) continue;          // deze bibliotheek bestaat hier niet
+      if (!r.ok) return null;                  // liever niets opruimen dan op een halve lijst
+      const j = await r.json();
+      if (j['odata.nextLink']) return null;    // meer dan 5000 items: niet volledig
+      j.value.filter(x => x.FSObjType === 0).forEach(x => out.push(location.origin + x.FileRef));
+    }
+    return out;
+  }
+
   try {
     const scope = 'path:"' + BASE + '"';
     const files = (await search(scope + ' LastModifiedTime>=' + since))
@@ -74,15 +89,29 @@ button{font:inherit;font-size:13px;margin:8px 12px;padding:4px 10px;border:1px s
         && !/\/(Forms|SiteAssets)\//.test(p));
     const sites = (await search(scope + ' contentclass:STS_Web Created>=' + since))
       .filter(p => p.startsWith(BASE + '/'));
+    // Subsites met wijzigingen: daarvan de volledige inhoud, zodat hernoemde of verwijderde bestanden opvallen.
+    const webs = [...new Set(files.map(p => p.match(/^(.*?)\/(Documenten|Paginas|Vakinhoud)\//)[1]))];
+    const inv = [];
+    for (let i = 0; i < webs.length; i += 6) {
+      inv.push(...await Promise.all(webs.slice(i, i + 6).map(async w =>
+        [w, await inventory(w.slice(location.origin.length))])));
+    }
     const lines = ['# liber-scan sinds ' + since + ', gemaakt ' + today]
       .concat([...new Set(files)], [...new Set(sites)].map(s => 'SUBSITE ' + s));
+    let incomplete = 0;
+    inv.forEach(([w, list]) => {
+      if (!list) { incomplete++; return; }
+      lines.push('INHOUD ' + w, ...list.map(f => 'BESTAAT ' + f));
+    });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/plain' }));
     a.download = 'liber-nieuw.txt';
     document.body.appendChild(a); a.click(); a.remove();
     localStorage.setItem('liberScanSince', today);
-    alert('Liber-scan klaar: ' + new Set(files).size + ' gewijzigde bestanden en ' + new Set(sites).size
-      + ' nieuwe subsites sinds ' + since + '.\n\nliber-nieuw.txt staat in je Downloads. Start nu scan.bat.');
+    alert('Liber-scan klaar: ' + new Set(files).size + ' gewijzigde bestanden in ' + webs.length
+      + ' modules/vakken en ' + new Set(sites).size + ' nieuwe subsites sinds ' + since + '.'
+      + (incomplete ? '\n(Van ' + incomplete + ' subsites kon de inhoud niet volledig worden opgehaald; daar wordt niets opgeruimd.)' : '')
+      + '\n\nliber-nieuw.txt staat in je Downloads. Start nu scan.bat.');
   } catch (e) {
     alert('Liber-scan mislukt: ' + e.message + '\nBen je ingelogd op SharePoint?');
   }

@@ -13,7 +13,8 @@ Achtergrond over de SharePoint-structuur: `C:\Users\Tom\github\speyk\Liber-struc
 ```
 python liber.py where "<url>"              # laat zien in welke view en welk blok hij komt
 python liber.py add "<url>" [--name "..."] # voegt toe; --dry-run om alleen te kijken
-python liber.py add-all <scanbestand>      # alles uit een scan (zie onderaan)
+python liber.py add-all <scanbestand>      # scan verwerken: toevoegen en opruimen (zie onderaan)
+python liber.py remove "<url>"             # één link weghalen
 ```
 
 `add` leidt alles af uit de URL: de juiste view (langste `data-sp` die een prefix is), het blok (map na `Documenten/`
@@ -81,32 +82,53 @@ Bestanden: `scan.html` (uitleg + bladwijzer + consolecode; de scancode staat all
 
 1. Gebruiker opent `https://coornhert.sharepoint.com/sites/liber` (ingelogd) en klikt op de bladwijzer "Liber-scan"
    (of plakt de code in de console, F12). De code vraagt een datum (standaard de vorige scan, onthouden in
-   `localStorage.liberScanSince` van SharePoint, anders 2026-12-14) en vraagt via de zoek-API
-   (`/_api/search/query`) op: bestanden in `Documenten`/`Paginas`/`Vakinhoud` met `LastModifiedTime>=datum`
-   en subsites met `contentclass:STS_Web Created>=datum`. Resultaat: download `liber-nieuw.txt`:
+   `localStorage.liberScanSince` van SharePoint, anders 2026-12-14) en doet dan:
+   - zoek-API (`/_api/search/query`): bestanden in `Documenten`/`Paginas`/`Vakinhoud` met `LastModifiedTime>=datum`,
+     en subsites met `contentclass:STS_Web Created>=datum`;
+   - voor elke subsite (vak of module) waarin iets gewijzigd is: de **volledige** bestandslijst van `Documenten`,
+     `Paginas` en `Vakinhoud` via `GetList(...)/items` (6 tegelijk). Lukt dat niet volledig (fout, >5000 items),
+     dan komt die subsite niet in het bestand en wordt er niets opgeruimd.
+   Resultaat: download `liber-nieuw.txt`:
    ```
    # liber-scan sinds 2026-12-14, gemaakt 2026-12-17
-   https://coornhert.sharepoint.com/sites/liber/.../Documenten/Toetsen/x.pdf
-   SUBSITE https://coornhert.sharepoint.com/sites/liber/Vak/Domein/Module
+   https://coornhert.sharepoint.com/sites/liber/.../Documenten/Toetsen/x.pdf      (gewijzigd of nieuw)
+   SUBSITE https://coornhert.sharepoint.com/sites/liber/Vak/Domein/Module         (nieuwe subsite)
+   INHOUD https://coornhert.sharepoint.com/sites/liber/Vak/Domein/Module          (volgt: volledige lijst)
+   BESTAAT https://coornhert.sharepoint.com/sites/liber/Vak/Domein/Module/Documenten/...
    ```
+   (Het vaste begin `https://coornhert.sharepoint.com/sites/liber/` mag ook als `~/` geschreven worden.)
 2. `scan.bat` pakt de nieuwste `liber-nieuw*.txt` uit Downloads en draait `python liber.py add-all <bestand>`:
-   voegt alles toe wat nog niet in de index staat (in één keer, <1 s), zet de footerdatum op de scandatum en meldt
-   wat geweigerd is (nieuwe module, nieuwe jaarlaag, nieuw insluitblok) en welke subsites nieuw zijn.
+   - **weghalen**: links in een INHOUD-subsite (alleen naar Documenten/Paginas/Vakinhoud) die niet in de
+     BESTAAT-lijst staan, dus hernoemd of verwijderd. Lege blokken verdwijnen, insluittellers en footer gaan mee.
+     Veiligheid: zou in één subsite meer dan 5 links én meer dan 30% verdwijnen, dan wordt daar niets weggehaald
+     en volgt een melding;
+   - **toevoegen**: alles uit de gewijzigde én BESTAAT-regels dat nog niet in de index staat;
+   - footerdatum op de scandatum; melding van wat met de hand moet (nieuwe module, jaarlaag, insluitblok) en
+     welke subsites nieuw zijn. Tweede keer draaien verandert niets.
 3. Publiceren met `bijwerken.bat`; terugdraaien met `git checkout -- index.html`.
 
+Losse link weghalen: `python liber.py remove "<url>"`.
+
 Als Claude dit doet: zelfde stappen; in de ingebouwde browser de code uit `scan.html` uitvoeren met de
-javascript-tool (geen download nodig: laat de regels teruggeven en schrijf ze naar de scratchpad), dan
-`python liber.py add-all <bestand>`. Geweigerde items met de hand afmaken (zie hierboven).
+javascript-tool, met `prompt`/`alert`/`URL.createObjectURL` vervangen door stubs zodat de tekst terugkomt (geen
+download). Lever de regels compact aan (per INHOUD-subsite een lijst relatieve paden) en bouw lokaal het bestand
+terug; controleer met een SHA-256 over de gesorteerde regels dat het gelijk is aan de browseruitvoer. Let op:
+SharePoint geeft bestandsnamen soms in NFD-vorm (losse accenten, bv. `franc\u0327ais`); `liber.py` vergelijkt
+NFC-genormaliseerd, maar bij overtypen moet de oorspronkelijke vorm blijven voor een kloppende controlesom.
+Daarna `python liber.py add-all <bestand>` en **controleer de uitvoer**: weggehaalde links moeten echt weg zijn in
+SharePoint, toegevoegde links horen bij nieuwe of hernoemde bestanden.
 
 Beperkingen:
 - De zoekindex van SharePoint loopt soms uren achter; een net geüpload bestand kan pas bij de volgende scan komen.
+- Opruimen gebeurt alleen in subsites waarin sinds de datum iets gewijzigd is. Een bestand verwijderen zonder dat
+  er in die module iets anders verandert, ziet de scan niet.
 - `Handige links` (externe links) komen niet mee.
-- Verwijderde of hernoemde bestanden ziet de scan niet; die blijven als dode link staan.
 - `path:"…/sites/liber"` matcht ook `/sites/liber-portal`; daarom filtert de code op `BASE + '/'`.
   Ingesloten bestanden in `SiteAssets/…` en `Forms/` worden overgeslagen (in de code én in `add-all`).
 
-Getest op 17-12-2026 in de ingebouwde browser (ingelogd): scan sinds 14-12 duurde ±4 s, gaf 76 bestanden
-(waarvan 74 al in de index en 2 nieuw: O&O klas 1 kwartaal 3, uitleg les 18 en 19) en 0 nieuwe subsites
-(de subsitequery zelf werkt: sinds 1-1-2026 vindt hij er 42). SharePoint zet alleen een `frame-ancestors`-CSP,
-dus de bladwijzer wordt niet geblokkeerd. Echt klikken op de bladwijzer en de download in een gewone browser
-zijn niet door Claude getest.
+Getest op 17-12-2026 in de ingebouwde browser (ingelogd): scan sinds 14-12 duurde ±4 s, gaf 76 gewijzigde
+bestanden in 39 subsites plus hun volledige inhoud (442 bestanden) en 0 nieuwe subsites (de subsitequery werkt:
+sinds 1-1-2026 vindt hij er 42). `add-all` op de index van vóór de scan: 2 toegevoegd en 2 weggehaald
+(O&O klas 1 kwartaal 3: les 18 en 19 waren hernoemd), verder niets; op de gecorrigeerde index: niets.
+SharePoint zet alleen een `frame-ancestors`-CSP, dus de bladwijzer wordt niet geblokkeerd. Echt klikken op de
+bladwijzer en de download in een gewone browser zijn niet door Claude getest.
