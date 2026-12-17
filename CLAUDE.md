@@ -13,6 +13,7 @@ Achtergrond over de SharePoint-structuur: `C:\Users\Tom\github\speyk\Liber-struc
 ```
 python liber.py where "<url>"              # laat zien in welke view en welk blok hij komt
 python liber.py add "<url>" [--name "..."] # voegt toe; --dry-run om alleen te kijken
+python liber.py add-all <scanbestand>      # alles uit een scan (zie onderaan)
 ```
 
 `add` leidt alles af uit de URL: de juiste view (langste `data-sp` die een prefix is), het blok (map na `Documenten/`
@@ -73,32 +74,33 @@ Publiceren gaat zoals `bijwerken.bat`: `git add index.html`, commit "Noodindex b
 3. Hoog het aantal modules op in de tegel op `v-home`.
 4. Daarna kunnen de bestanden met `liber.py add`.
 
-## Scannen op nieuwe bestanden
+## Scannen op nieuwe bestanden (halfautomatisch, ook zonder Claude)
 
-Nodig: een browser die is ingelogd op coornhert.sharepoint.com (de ingebouwde browser van de app; de gebruiker logt
-zelf in). Open `https://coornhert.sharepoint.com/sites/liber` en voer in de pagina uit (javascript-tool), met `since` =
-datum van de vorige scan (stand in de footer, of de laatste commit):
+Bestanden: `scan.html` (uitleg + bladwijzer + consolecode; de scancode staat alleen daar, in `<script id="scan">`),
+`scan.bat`, `liber.py add-all`. Ook online op tomkooij.nl/liber/scan.html.
 
-```js
-const since = '2026-12-14';
-const q = `path:"https://coornhert.sharepoint.com/sites/liber" LastModifiedTime>=${since}`;
-let all = [], start = 0;
-while (true) {
-  const url = `/sites/liber/_api/search/query?querytext='${encodeURIComponent(q)}'`
-    + `&selectproperties='Path,LastModifiedTime'&rowlimit=500&startrow=${start}&trimduplicates=false`;
-  const j = await fetch(url, {headers: {accept: 'application/json;odata=nometadata'}}).then(r => r.json());
-  const rows = j.PrimaryQueryResult.RelevantResults.Table.Rows;
-  rows.forEach(r => all.push(r.Cells.find(c => c.Key === 'Path').Value));
-  if (rows.length < 500) break;
-  start += 500;
-}
-all.filter(p => /\/(Documenten|Paginas|Vakinhoud)\/.+\.[A-Za-z0-9]+$/.test(p)).join('\n')
-```
+1. Gebruiker opent `https://coornhert.sharepoint.com/sites/liber` (ingelogd) en klikt op de bladwijzer "Liber-scan"
+   (of plakt de code in de console, F12). De code vraagt een datum (standaard de vorige scan, onthouden in
+   `localStorage.liberScanSince` van SharePoint, anders 2026-12-14) en vraagt via de zoek-API
+   (`/_api/search/query`) op: bestanden in `Documenten`/`Paginas`/`Vakinhoud` met `LastModifiedTime>=datum`
+   en subsites met `contentclass:STS_Web Created>=datum`. Resultaat: download `liber-nieuw.txt`:
+   ```
+   # liber-scan sinds 2026-12-14, gemaakt 2026-12-17
+   https://coornhert.sharepoint.com/sites/liber/.../Documenten/Toetsen/x.pdf
+   SUBSITE https://coornhert.sharepoint.com/sites/liber/Vak/Domein/Module
+   ```
+2. `scan.bat` pakt de nieuwste `liber-nieuw*.txt` uit Downloads en draait `python liber.py add-all <bestand>`:
+   voegt alles toe wat nog niet in de index staat (in één keer, <1 s), zet de footerdatum op de scandatum en meldt
+   wat geweigerd is (nieuwe module, nieuwe jaarlaag, nieuw insluitblok) en welke subsites nieuw zijn.
+3. Publiceren met `bijwerken.bat`; terugdraaien met `git checkout -- index.html`.
 
-Zet de uitvoer in een bestand in de scratchpad en draai `python liber.py missing <bestand>`: dat geeft de paden die
-nog niet in de index staan. Voeg die toe met `add` (en meld welke het script weigerde). Let op:
-- De zoekindex van SharePoint loopt soms uren achter; een bestand dat net is geüpload kan nog ontbreken.
-- `Handige links` (externe links) en nieuwe subsites komen niet uit deze query. Nieuwe subsites:
-  `/_api/web/webs?$select=Title,ServerRelativeUrl,Created` per vak/domein, en filter op `Created`.
+Als Claude dit doet: zelfde stappen; in de ingebouwde browser de code uit `scan.html` uitvoeren met de
+javascript-tool (geen download nodig: laat de regels teruggeven en schrijf ze naar de scratchpad), dan
+`python liber.py add-all <bestand>`. Geweigerde items met de hand afmaken (zie hierboven).
+
+Beperkingen:
+- De zoekindex van SharePoint loopt soms uren achter; een net geüpload bestand kan pas bij de volgende scan komen.
+- `Handige links` (externe links) komen niet mee.
 - Verwijderde of hernoemde bestanden ziet de scan niet; die blijven als dode link staan.
-- Deze scanmethode is nog niet in de praktijk getest (de liber.py-kant wel).
+- De SharePoint-kant (zoekquery's, bladwijzer onder de CSP van SharePoint) is nog niet in het echt getest;
+  `liber.py add-all` en `scan.bat` wel (met testbestanden).

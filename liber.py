@@ -3,6 +3,7 @@
 Gebruik (vanuit de repo-map):
   python liber.py add <url> [--name "Weergavenaam"] [--dry-run]
   python liber.py missing <bestand-met-urls>      # één URL of serverpad per regel
+  python liber.py add-all <scanbestand> [--dry-run]  # alles uit een scan toevoegen (scan.bat)
   python liber.py where <url>                     # laat zien waar een link terecht zou komen
 
 Zie CLAUDE.md voor de opbouw van index.html.
@@ -82,7 +83,7 @@ def locate(s, path):
             if best is None or len(sp) > len(best[1]):
                 best = (v, sp)
     if not best:
-        raise ValueError("geen vak of module in de index waar dit pad onder valt")
+        raise Refused("geen vak of module in de index waar dit pad onder valt")
     v, sp = best
     rest = path[len(sp) + 1:].split("/")
     lib = rest[0]
@@ -92,7 +93,9 @@ def locate(s, path):
         title = re.sub(r"^Leerjaar ", "Klas ", f)
         return dict(view=v, kind="blue", title=title)
     if lib not in ("Documenten", "Paginas"):
-        raise ValueError(f"onbekende bibliotheek '{lib}' (verwacht Documenten, Paginas of Vakinhoud)")
+        if len(rest) > 2:
+            raise Refused(f"de module onder {sp}/{lib} staat nog niet in de index (nieuwe subsite; zie CLAUDE.md)")
+        raise Refused(f"onbekende bibliotheek '{lib}' (verwacht Documenten, Paginas of Vakinhoud)")
     if not folders:
         return dict(view=v, kind="grey", title="Overig" if lib == "Documenten" else "Pagina's")
     top = folders[0]
@@ -131,12 +134,13 @@ def insert_li(block, li, name, ft):
     return block[:pos] + li + block[pos:]
 
 
-def add(url, name=None, dry=False):
-    s = read()
+class Refused(ValueError):
+    pass
+
+
+def add_to(s, url, name=None):
+    """Voeg één link toe aan de tekst s. Geeft (nieuwe tekst, melding); gooit Refused."""
     path = server_path(url)
-    if norm(url) in hrefs(s):
-        print("Staat al in de index:", path)
-        return 1
     loc = locate(s, path)
     vstart, vend, vid, sp = loc["view"]
     view = s[vstart:vend]
@@ -144,13 +148,15 @@ def add(url, name=None, dry=False):
     m = block_re(loc["kind"], loc["title"]).search(view)
     if m:
         newblock = insert_li(m.group(0), li, name, ft)
+        if loc["kind"] == "insl":
+            newblock = re.sub(r"<span>· (\d+) ", lambda mm: f"<span>· {int(mm.group(1)) + 1} ", newblock, count=1)
         view2 = view[:m.start()] + newblock + view[m.end():]
         how = f"in bestaand blok '{loc['title']}'"
     else:
         if loc["kind"] == "blue":
-            raise ValueError(f"vakview #{vid} heeft nog geen blok '{loc['title']}'; voeg dat met de hand toe (zie CLAUDE.md)")
+            raise Refused(f"vakview #{vid} heeft nog geen blok '{loc['title']}'; voeg dat met de hand toe (zie CLAUDE.md)")
         if loc["kind"] == "insl":
-            raise ValueError(f"module #{vid} heeft nog geen insluitblok '{loc['title']}'; voeg dat met de hand toe (zie CLAUDE.md)")
+            raise Refused(f"module #{vid} heeft nog geen insluitblok '{loc['title']}'; voeg dat met de hand toe (zie CLAUDE.md)")
         t = html.escape(loc["title"])
         newblock = f'<section class="wp {loc["kind"]}"><h2>{t}</h2><ul>{li}</ul></section>'
         empty = re.search(r'<p class="empty">.*?</p>', view)
@@ -171,7 +177,20 @@ def add(url, name=None, dry=False):
     s2 = s[:vstart] + view2 + s[vend:]
     s2 = re.sub(r"\((\d+) bestanden en pagina's",
                 lambda mm: f"({int(mm.group(1)) + 1} bestanden en pagina's", s2, count=1)
-    print(f"#{vid} {how}: {name} [{ft}]")
+    return s2, f"#{vid} {how}: {name} [{ft}]"
+
+
+def add(url, name=None, dry=False):
+    s = read()
+    if norm(url) in hrefs(s):
+        print("Staat al in de index:", server_path(url))
+        return 1
+    try:
+        s2, msg = add_to(s, url, name)
+    except ValueError as e:
+        print("Niet toegevoegd:", e)
+        return 2
+    print(msg)
     if dry:
         print("(dry-run, niets opgeslagen)")
     else:
@@ -183,29 +202,89 @@ def hrefs(s):
     return {norm(h) for h in re.findall(r'href="(https://coornhert\.sharepoint\.com[^"]*)"', s)}
 
 
-def missing(fn):
-    s = read()
-    have = hrefs(s)
-    n = 0
+def read_scan(fn):
+    """Lees een scanbestand: URL's, regels 'SUBSITE <url>' en een kopregel
+    '# liber-scan sinds JJJJ-MM-DD, gemaakt JJJJ-MM-DD'."""
+    urls, subsites, made = [], [], None
     with open(fn, encoding="utf-8-sig") as f:
         for line in f:
             u = line.strip()
-            if not u or u.startswith("#"):
+            if not u:
                 continue
-            if norm(u) not in have:
-                print(server_path(u))
-                n += 1
+            if u.startswith("#"):
+                m = re.search(r"gemaakt (\d{4}-\d{2}-\d{2})", u)
+                made = m.group(1) if m else made
+            elif u.startswith("SUBSITE "):
+                subsites.append(u[8:].strip())
+            else:
+                urls.append(u)
+    return urls, subsites, made
+
+
+def missing(fn):
+    have = hrefs(read())
+    urls, subsites, _ = read_scan(fn)
+    n = 0
+    for u in urls:
+        if norm(u) not in have:
+            print(server_path(u))
+            n += 1
     print(f"-- {n} ontbreken", file=sys.stderr)
+
+
+MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
+           "augustus", "september", "oktober", "november", "december"]
+
+
+def add_all(fn, dry=False):
+    """Verwerk een scanbestand: voeg alle ontbrekende links toe en meld wat handwerk is."""
+    s = read()
+    urls, subsites, made = read_scan(fn)
+    have = hrefs(s)
+    known = {norm(v[3]) for v in views(s) if v[3]}
+    added, refused, seen = [], [], set()
+    for u in urls:
+        k = norm(u)
+        if k in have or k in seen:
+            continue
+        seen.add(k)
+        try:
+            s, msg = add_to(s, u)
+            added.append(msg)
+        except ValueError as e:
+            refused.append(f"{server_path(u)}\n      -> {e}")
+    new_sites = sorted({server_path(u) for u in subsites if norm(u) not in known})
+    if added and made:
+        y, mo, d = (int(x) for x in made.split("-"))
+        s = re.sub(r"stand \d{1,2} \w+ \d{4}\)", f"stand {d} {MAANDEN[mo - 1]} {y})", s, count=1)
+
+    print(f"Scanbestand: {len(urls)} gewijzigde bestanden" + (f" (scan van {made})" if made else ""))
+    print(f"\nToegevoegd: {len(added)}")
+    for a in added:
+        print("  +", a)
+    if refused:
+        print(f"\nNiet toegevoegd, met de hand doen of aan Claude vragen: {len(refused)}")
+        for r in refused:
+            print("  !", r)
+    if new_sites:
+        print(f"\nNieuwe subsites (modules/domeinen) die nog niet in de index staan: {len(new_sites)}")
+        for n in new_sites:
+            print("  !", n)
+    if not added:
+        print("\nNiets nieuws; index.html is niet gewijzigd.")
+    elif dry:
+        print("\n(dry-run, niets opgeslagen)")
+    else:
+        write(s)
+    return 0
 
 
 def main(a):
     if len(a) >= 2 and a[0] == "add":
         name = a[a.index("--name") + 1] if "--name" in a else None
-        try:
-            return add(a[1], name, "--dry-run" in a)
-        except ValueError as e:
-            print("Niet toegevoegd:", e)
-            return 2
+        return add(a[1], name, "--dry-run" in a)
+    if len(a) >= 2 and a[0] == "add-all":
+        return add_all(a[1], "--dry-run" in a)
     if len(a) == 2 and a[0] == "missing":
         return missing(a[1])
     if len(a) == 2 and a[0] == "where":

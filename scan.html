@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Liber-scan</title>
+<style>
+body{margin:0;background:#fafafa;color:#333;font:15px/1.5 "Segoe UI",Segoe,Tahoma,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font:400 24px "Segoe UI Light","Segoe UI",sans-serif;margin:0 0 4px}
+p.lead{color:#666;margin:0 0 20px}
+ol{padding-left:22px}ol li{margin:0 0 12px}
+.bm{display:inline-block;background:#015ca7;color:#fff;text-decoration:none;padding:7px 14px;border-radius:5px;font-weight:600;cursor:grab}
+code{background:#eef1f5;padding:1px 5px;border-radius:3px;font-size:13.5px}
+details{margin-top:24px;background:#fff;border:1px solid #e1e1e1;border-radius:6px}
+summary{padding:8px 12px;cursor:pointer;color:#555}
+pre{margin:0;padding:12px;overflow:auto;font-size:12.5px;line-height:1.4;border-top:1px solid #e1e1e1;white-space:pre}
+button{font:inherit;font-size:13px;margin:8px 12px;padding:4px 10px;border:1px solid #c8c8c8;border-radius:4px;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Liber-noodindex bijwerken</h1>
+<p class="lead">Zoekt in SharePoint naar bestanden die sinds een datum nieuw of gewijzigd zijn, en zet ze daarna met <code>scan.bat</code> in de noodindex.</p>
+<ol>
+<li><b>Eenmalig:</b> sleep deze knop naar je bladwijzerbalk: <a class="bm" id="bm" href="#">Liber-scan</a></li>
+<li>Open <a href="https://coornhert.sharepoint.com/sites/liber" target="_blank" rel="noopener">coornhert.sharepoint.com/sites/liber</a> en log in met je Coornhert-account.</li>
+<li>Klik daar op de bladwijzer <b>Liber-scan</b>. Bevestig de datum (standaard: de dag van je vorige scan). Na een paar seconden downloadt de browser <code>liber-nieuw.txt</code>.</li>
+<li>Dubbelklik op <code>scan.bat</code> in de map <code>github\liber</code>. Die voegt de nieuwe bestanden toe en laat zien wat er is gebeurd.</li>
+<li>Klopt het? Dubbelklik op <code>bijwerken.bat</code> om te publiceren.</li>
+</ol>
+<details>
+<summary>Werkt de bladwijzer niet? Plak de code in de console</summary>
+<p style="margin:8px 12px">Op de SharePoint-pagina: druk F12, kies <b>Console</b>, plak de code en druk Enter. (Chrome/Edge vragen de eerste keer om <code>allow pasting</code> te typen.)</p>
+<button id="copy">Kopieer code</button>
+<pre id="code"></pre>
+</details>
+</main>
+<script id="scan" type="text/plain">
+(async () => {
+  const BASE = 'https://coornhert.sharepoint.com/sites/liber';
+  if (!location.href.toLowerCase().startsWith(BASE.toLowerCase())) {
+    alert('Open eerst ' + BASE + ' (ingelogd) en start de scan daar.');
+    return;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const since = prompt('Liber-scan: zoek bestanden die nieuw of gewijzigd zijn vanaf (JJJJ-MM-DD)',
+    localStorage.getItem('liberScanSince') || '2026-12-14');
+  if (!since) return;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(since)) { alert('Ongeldige datum: ' + since); return; }
+
+  async function search(q) {
+    const out = [];
+    for (let start = 0; ; start += 500) {
+      const url = BASE + "/_api/search/query?querytext='" + encodeURIComponent(q) + "'"
+        + "&selectproperties='Path'&rowlimit=500&startrow=" + start + "&trimduplicates=false";
+      const r = await fetch(url, { headers: { accept: 'application/json;odata=nometadata' } });
+      if (!r.ok) throw new Error('zoeken mislukt (HTTP ' + r.status + ')');
+      const rows = (await r.json()).PrimaryQueryResult.RelevantResults.Table.Rows;
+      rows.forEach(row => {
+        const c = row.Cells.find(x => x.Key === 'Path');
+        if (c && c.Value) out.push(c.Value);
+      });
+      if (rows.length < 500 || start > 20000) break;
+    }
+    return out;
+  }
+
+  try {
+    const scope = 'path:"' + BASE + '"';
+    const files = (await search(scope + ' LastModifiedTime>=' + since))
+      .filter(p => /\/(Documenten|Paginas|Vakinhoud)\/.+\.[A-Za-z0-9]+$/.test(p) && !/\/Forms\//.test(p));
+    const sites = await search(scope + ' contentclass:STS_Web Created>=' + since);
+    const lines = ['# liber-scan sinds ' + since + ', gemaakt ' + today]
+      .concat([...new Set(files)], [...new Set(sites)].map(s => 'SUBSITE ' + s));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/plain' }));
+    a.download = 'liber-nieuw.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    localStorage.setItem('liberScanSince', today);
+    alert('Liber-scan klaar: ' + new Set(files).size + ' gewijzigde bestanden en ' + new Set(sites).size
+      + ' nieuwe subsites sinds ' + since + '.\n\nliber-nieuw.txt staat in je Downloads. Start nu scan.bat.');
+  } catch (e) {
+    alert('Liber-scan mislukt: ' + e.message + '\nBen je ingelogd op SharePoint?');
+  }
+})();
+</script>
+<script>
+const src = document.getElementById('scan').textContent.trim();
+document.getElementById('code').textContent = src;
+document.getElementById('bm').href = 'javascript:' + encodeURIComponent(src);
+document.getElementById('bm').addEventListener('click', e => { e.preventDefault(); alert('Sleep deze knop naar je bladwijzerbalk; klikken doet hier niets.'); });
+document.getElementById('copy').addEventListener('click', async e => {
+  await navigator.clipboard.writeText(src); e.target.textContent = 'Gekopieerd';
+});
+</script>
+</body>
+</html>
