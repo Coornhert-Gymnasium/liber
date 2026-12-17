@@ -1,9 +1,36 @@
 # Liber-noodindex – werkinstructie voor Claude
 
 `index.html` is een statische noodpagina (±3,4 MB, alles in één bestand) met alle vakken, modules en bestanden van
-`https://coornhert.sharepoint.com/sites/liber`, gemaakt op 14-12-2026 uit REST-dumps. Hij staat online via GitHub Pages
-in twee repo's (remotes `origin` = tomkooij/liber → tomkooij.nl/liber, `coornhert` = Coornhert-Gymnasium/liber).
-De bestanden zelf blijven in SharePoint; de index bevat alleen links.
+`https://coornhert.sharepoint.com/sites/liber`, gemaakt op 14-12-2026 uit REST-dumps. Hij staat via GitHub Pages
+in twee repo's; de bestanden zelf blijven in SharePoint, de index bevat alleen links.
+
+## Test en live – pushregels
+
+| Remote | Repo | Site | Rol |
+|---|---|---|---|
+| `origin` | tomkooij/liber | https://tomkooij.nl/liber/ | **test** |
+| `coornhert` | Coornhert-Gymnasium/liber | https://coornhert-gymnasium.github.io/liber/ | **live** (leerlingen en docenten) |
+
+- Committen en pushen alleen als de gebruiker erom vraagt.
+- Een wijziging gaat **altijd eerst naar test**: push alleen naar `origin` (tomkooij). "Commit en push" zonder meer
+  betekent dus: commit + push naar tomkooij, niet naar live.
+- **Naar live (`coornhert`) alleen als de gebruiker daar expliciet om vraagt**, en dan als losse, aparte stap:
+  nooit in dezelfde handeling als een commit, een push naar test of andere wijzigingen. Push naar live alleen
+  commits die al op test staan (controleer dat `origin/main` en de te pushen commit gelijk zijn).
+- Pushen via SSH werkt niet vanuit Claudes shell (geen sleutel). Gebruik HTTPS met de `gh`-login, zonder de
+  remotes te wijzigen:
+  `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/tomkooij/liber.git main`
+- Live zetten = de stand van test naar live kopiëren, niets anders: haal `origin` op en push
+  `origin/main` naar live. Zo gaat er nooit iets live dat niet eerst op test stond. Vanuit Claudes shell (HTTPS):
+  ```
+  git -c credential.helper= -c credential.helper='!gh auth git-credential' fetch https://github.com/tomkooij/liber.git main
+  git log --oneline <live-commit>..FETCH_HEAD     # laten zien wat live gaat
+  git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/Coornhert-Gymnasium/liber.git FETCH_HEAD:refs/heads/main
+  ```
+  (live-commit: `gh api repos/Coornhert-Gymnasium/liber/commits/main --jq .sha`)
+- Scripts voor de gebruiker (via SSH): `bijwerken.bat` commit `index.html` en pusht **alleen naar test**;
+  `live-zetten.bat` haalt test en live op, laat zien welke commits live gaan, vraagt "JA" en pusht dan
+  `origin/main` naar live. Het weigert als live commits heeft die niet op test staan. Het commit zelf niets.
 
 Achtergrond over de SharePoint-structuur: `C:\Users\Tom\github\speyk\Liber-structuur-en-scripts.md`
 (§2 hiërarchie, §3.4 module-bibliotheken, §8 noodindex). Ruwe dumps van 14-12: `speyk\liber-data.json`, `speyk\liber-paginas.json`.
@@ -30,8 +57,7 @@ Het script stopt met een melding (dan met de hand doen, zie hieronder) als:
 - een bestand in een insluitmap komt van een module die nog geen insluitblok heeft.
 
 Na afloop: `git diff --stat` (verwacht: 1 regel gewijzigd per view + de footerregel).
-**Niet committen of pushen zonder dat de gebruiker erom vraagt**: pushen = publiceren op twee openbare sites.
-Publiceren gaat zoals `bijwerken.bat`: `git add index.html`, commit "Noodindex bijgewerkt: …", push naar beide remotes.
+Committen en pushen volgens de pushregels bovenaan: eerst alleen naar test (tomkooij), live alleen apart en expliciet.
 
 ## Opbouw van index.html
 
@@ -78,7 +104,7 @@ Publiceren gaat zoals `bijwerken.bat`: `git add index.html`, commit "Noodindex b
 ## Scannen op nieuwe bestanden (halfautomatisch, ook zonder Claude)
 
 Bestanden: `scan.html` (uitleg + bladwijzer + consolecode; de scancode staat alleen daar, in `<script id="scan">`),
-`scan.bat`, `liber.py add-all`. Ook online op tomkooij.nl/liber/scan.html.
+`scan.bat`, `liber.py add-all`. Ook online op tomkooij.nl/liber/scan.html (en op de live site).
 
 1. Gebruiker opent `https://coornhert.sharepoint.com/sites/liber` (ingelogd) en klikt op de bladwijzer "Liber-scan"
    (of plakt de code in de console, F12). De code vraagt een datum (standaard de vorige scan, onthouden in
@@ -105,7 +131,8 @@ Bestanden: `scan.html` (uitleg + bladwijzer + consolecode; de scancode staat all
    - **toevoegen**: alles uit de gewijzigde én BESTAAT-regels dat nog niet in de index staat;
    - footerdatum op de scandatum; melding van wat met de hand moet (nieuwe module, jaarlaag, insluitblok) en
      welke subsites nieuw zijn. Tweede keer draaien verandert niets.
-3. Publiceren met `bijwerken.bat`; terugdraaien met `git checkout -- index.html`.
+3. Terugdraaien met `git checkout -- index.html`. Publiceren: `bijwerken.bat` (naar test), controleren op
+   tomkooij.nl/liber, daarna apart `live-zetten.bat` (zie pushregels).
 
 Losse link weghalen: `python liber.py remove "<url>"`.
 
