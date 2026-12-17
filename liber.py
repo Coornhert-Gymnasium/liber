@@ -248,6 +248,8 @@ def add_all(fn, dry=False):
         if k in have or k in seen:
             continue
         seen.add(k)
+        if "/siteassets/" in k or "/forms/" in k:
+            continue  # ingesloten bestanden en systeemmappen horen niet in de index
         try:
             s, msg = add_to(s, u)
             added.append(msg)

@@ -70,8 +70,10 @@ button{font:inherit;font-size:13px;margin:8px 12px;padding:4px 10px;border:1px s
   try {
     const scope = 'path:"' + BASE + '"';
     const files = (await search(scope + ' LastModifiedTime>=' + since))
-      .filter(p => /\/(Documenten|Paginas|Vakinhoud)\/.+\.[A-Za-z0-9]+$/.test(p) && !/\/Forms\//.test(p));
-    const sites = await search(scope + ' contentclass:STS_Web Created>=' + since);
+      .filter(p => p.startsWith(BASE + '/') && /\/(Documenten|Paginas|Vakinhoud)\/.+\.[A-Za-z0-9]+$/.test(p)
+        && !/\/(Forms|SiteAssets)\//.test(p));
+    const sites = (await search(scope + ' contentclass:STS_Web Created>=' + since))
+      .filter(p => p.startsWith(BASE + '/'));
     const lines = ['# liber-scan sinds ' + since + ', gemaakt ' + today]
       .concat([...new Set(files)], [...new Set(sites)].map(s => 'SUBSITE ' + s));
     const a = document.createElement('a');

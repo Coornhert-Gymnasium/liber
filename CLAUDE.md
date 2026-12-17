@@ -102,5 +102,11 @@ Beperkingen:
 - De zoekindex van SharePoint loopt soms uren achter; een net geüpload bestand kan pas bij de volgende scan komen.
 - `Handige links` (externe links) komen niet mee.
 - Verwijderde of hernoemde bestanden ziet de scan niet; die blijven als dode link staan.
-- De SharePoint-kant (zoekquery's, bladwijzer onder de CSP van SharePoint) is nog niet in het echt getest;
-  `liber.py add-all` en `scan.bat` wel (met testbestanden).
+- `path:"…/sites/liber"` matcht ook `/sites/liber-portal`; daarom filtert de code op `BASE + '/'`.
+  Ingesloten bestanden in `SiteAssets/…` en `Forms/` worden overgeslagen (in de code én in `add-all`).
+
+Getest op 17-12-2026 in de ingebouwde browser (ingelogd): scan sinds 14-12 duurde ±4 s, gaf 76 bestanden
+(waarvan 74 al in de index en 2 nieuw: O&O klas 1 kwartaal 3, uitleg les 18 en 19) en 0 nieuwe subsites
+(de subsitequery zelf werkt: sinds 1-1-2026 vindt hij er 42). SharePoint zet alleen een `frame-ancestors`-CSP,
+dus de bladwijzer wordt niet geblokkeerd. Echt klikken op de bladwijzer en de download in een gewone browser
+zijn niet door Claude getest.
