@@ -89,6 +89,15 @@ Committen en pushen volgens de pushregels bovenaan: eerst alleen naar test (tomk
   - naam HTML-escaped (`&amp;`, `&#x27;`).
   - optioneel onder de naam: `<span class="warn">⚠ …</span>` (bv. dode Stream-video).
 - **Externe link** (niet doorzocht): `<li><a href="{url}" target="_blank" rel="noopener"><span class=nm>{titel}</span><span class=ext>↗</span></a></li>`.
+- **Docentmodus** (verborgen): alleen met `?docent` in de URL, vóór de hash (`…/liber/?docent#nlt`), niet onthouden.
+  Het script zet dan ✏-links naar de SharePoint-bibliotheken (klassieke weergave, map via `?RootFolder=<serverpad>`;
+  `?id=` werkt hier niet): per blok naar de map(pen) waar de bestanden van dat blok staan (afgeleid uit de links, dus
+  niets in de view-regels), Links-blok → `Lists/Handige links/AllItems.aspx`, achter elk module-item in de vakview →
+  `Documenten`, kop Studiewijzers → `Vakinhoud`, en in de kopbalk "✏ Documenten · Pagina's · Links" (module) of
+  "✏ Studiewijzers" (vak). Paginas heeft als weergave `Forms/AllPages.aspx`, de rest `Forms/AllItems.aspx`.
+  Gecontroleerd 17-12-2026: alle 1307 modules hebben Documenten, Paginas en Handige links met die URL's; Domus,
+  Scheikunde 2.0, Systeembeheer en Wiskunde Vakoverstijgend hebben geen Vakinhoud (lijst `NOVI` in het script).
+  Leerlingen zien niets; rechten controleren kan vanaf github.io niet (geen CORS), SharePoint doet dat zelf.
 - **Footer**: "Index van … (7978 bestanden en pagina's, stand 14 december 2026)…". `liber.py add` hoogt het getal op;
   pas de datum alleen aan na een volledige scan.
 

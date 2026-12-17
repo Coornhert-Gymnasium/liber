@@ -90,6 +90,12 @@ a.tile:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .wp li.na{padding:6px 4px;color:#888;font-style:italic;border-bottom:1px solid var(--line)}
 .menu{max-height:75vh;overflow-y:auto}
 footer{padding:0 12px 30px;color:#999;font-size:11.5px}
+.ed{flex:none;font-size:12px;color:#999;text-decoration:none;margin-left:6px;white-space:nowrap}.ed:hover{color:var(--blue)}
+.wp h2 .ed,.insl summary .ed{float:right;color:#fff;opacity:.85;font-size:12px;margin-top:2px}.wp h2 .ed:hover{opacity:1;color:#fff;text-decoration:underline}
+.insl summary .ed{color:#777;opacity:1}.insl summary .ed:hover{color:var(--blue)}
+h3.sec .ed{text-transform:none;letter-spacing:0}
+.wp li.e{display:flex;align-items:baseline}.wp li.e>a:first-child{flex:1}.wp li.e>.ed{padding:4px;border-bottom:1px solid var(--line);margin:0;align-self:stretch}
+.edt{display:block}.tools .edt a{display:inline}
 </style>
 <main>
 <div class="view" id="v-home" data-title="Liber" data-crumb=""><div class="notice"><b>Liber werkt tijdelijk niet zoals gewoonlijk.</b> Op deze noodpagina vind je al het lesmateriaal. De bestanden openen in SharePoint; log in met je Coornhert-account.</div><div class="split"><div class="side"><section class="wp blue"><h2>Mijn modules</h2><ul><li class="na">Tijdelijk niet beschikbaar</li></ul></section><section class="wp blue"><h2>Mijn vakken</h2><ul><li class="na">Tijdelijk niet beschikbaar</li></ul></section></div><section class="wp blue"><h2>Alle vakken</h2><div class="tiles"><a class="tile" href="#aardrijkskunde"><b>Aardrijkskunde</b><span>61 modules · studiewijzers</span></a><a class="tile" href="#biologie"><b>Biologie BB</b><span>63 modules · studiewijzers</span></a><a class="tile" href="#biologieob"><b>Biologie OB</b><span>40 modules · studiewijzers</span></a><a class="tile" href="#bv"><b>BV</b><span>45 modules · studiewijzers</span></a><a class="tile" href="#debat"><b>Debat</b><span>17 modules</span></a><a class="tile" href="#domus"><b>Domus</b><span>1 module</span></a><a class="tile" href="#duits"><b>Duits</b><span>27 modules · studiewijzers</span></a><a class="tile" href="#economie"><b>Economie</b><span>26 modules · studiewijzers</span></a><a class="tile" href="#engels"><b>Engels</b><span>48 modules · studiewijzers</span></a><a class="tile" href="#filosofie"><b>Filosofie</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#frans"><b>Frans</b><span>114 modules · studiewijzers</span></a><a class="tile" href="#geschiedenis"><b>Geschiedenis</b><span>46 modules · studiewijzers</span></a><a class="tile" href="#grieks"><b>Grieks</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#hpg"><b>HPG</b><span>1 module</span></a><a class="tile" href="#kcv"><b>KCV</b><span>30 modules · studiewijzers</span></a><a class="tile" href="#latijn"><b>Latijn</b><span>37 modules · studiewijzers</span></a><a class="tile" href="#lic"><b>LIC</b><span>82 modules · studiewijzers</span></a><a class="tile" href="#lo"><b>LO</b><span>1 module</span></a><a class="tile" href="#maatschappijleer"><b>Maatschappijleer</b><span>10 modules · studiewijzers</span></a><a class="tile" href="#mentoraat"><b>Mentoraat</b><span>15 modules</span></a><a class="tile" href="#natuurkunde"><b>Natuurkunde</b><span>29 modules · studiewijzers</span></a><a class="tile" href="#nederlandsob"><b>Nederlands</b><span>54 modules · studiewijzers</span></a><a class="tile" href="#nlt"><b>NLT</b><span>26 modules · studiewijzers</span></a><a class="tile" href="#onderzoekenenontwerpen"><b>Onderzoeken en Ontwerpen</b><span>5 modules · studiewijzers</span></a><a class="tile" href="#profielwerkstuk"><b>Profielwerkstuk</b><span>14 modules</span></a><a class="tile" href="#scheikunde"><b>Scheikunde</b><span>82 modules · studiewijzers</span></a><a class="tile" href="#studievaardigheden"><b>Studievaardigheden</b><span>14 modules</span></a><a class="tile" href="#taalles"><b>Taalles</b><span>3 modules</span></a><a class="tile" href="#technischontwerpen"><b>Technisch Ontwerpen</b><span>8 modules · studiewijzers</span></a><a class="tile" href="#wiskundeac"><b>Wiskunde AC</b><span>62 modules · studiewijzers</span></a><a class="tile" href="#wiskundebnieuweprogamma"><b>Wiskunde B</b><span>53 modules · studiewijzers</span></a><a class="tile" href="#wiskunded"><b>Wiskunde D</b><span>6 modules · studiewijzers</span></a><a class="tile" href="#wiskundeonderbouw"><b>Wiskunde Onderbouw</b><span>46 modules · studiewijzers</span></a><a class="tile" href="#wiskundevakoverstijgend"><b>Wiskunde Vakoverstijgend</b><span>12 modules</span></a></div></section></div></div>
@@ -1355,6 +1361,7 @@ function show(){
   else if(v.dataset.crumb){c+='<b>›</b>'+esc(v.dataset.crumb)}
   crumb.innerHTML=c;
   spl.style.display=v.dataset.sp?'':'none'; if(v.dataset.sp)spl.href=v.dataset.sp;
+  if(docent)edTools(v);
   document.title=v.dataset.title==='Liber'?'Liber':v.dataset.title+' – Liber';
   menu.classList.remove('open'); window.scrollTo(0,0);
   if(v.id==='v-zoeken')setTimeout(()=>q.focus(),0);
@@ -1372,6 +1379,39 @@ function run(){if(!idx)build();const t=norm(q.value.trim()).split(/\s+/).filter(
   const hits=idx.filter(x=>t.every(w=>x.k.includes(w)));const frag=document.createDocumentFragment();
   hits.slice(0,400).forEach(x=>{const c=x.li.cloneNode(true);const s=document.createElement('span');s.className='sub';s.textContent=x.where;c.querySelector('.nm').appendChild(s);frag.appendChild(c)});
   res.appendChild(frag);qh.textContent=hits.length+(hits.length===1?' resultaat':' resultaten')+(hits.length>400?' (eerste 400 getoond)':'');}
+// Docentmodus: alleen met ?docent in de URL (bv. .../liber/?docent#nlt). Toont ✏-links naar de bibliotheken in SharePoint.
+const docent=new URLSearchParams(location.search).has('docent');
+const NOVI=new Set(['v-domus','v-scheikunde20','v-systeembeheer','v-wiskundevakoverstijgend']); // vakken zonder bibliotheek Vakinhoud (17-12-2026)
+const LIBS={Documenten:'documenten',Paginas:"pagina's",Vakinhoud:'studiewijzers'};
+function spPath(v){return decodeURIComponent(new URL(v.dataset.sp).pathname)}
+function libUrl(root,lib,folder){return 'https://coornhert.sharepoint.com'+encodeURI(root+'/'+lib)+(lib==='Paginas'?'/Forms/AllPages.aspx':'/Forms/AllItems.aspx')+(folder?'?RootFolder='+encodeURIComponent(root+'/'+lib+'/'+folder):'')}
+function edA(href,title,txt){const a=document.createElement('a');a.className='ed';a.href=href;a.target='_blank';a.rel='noopener';a.title=title;a.textContent=txt||'✏';return a}
+function srcOf(root,href){if(!href.startsWith('https://coornhert.sharepoint.com/'))return null;
+  const p=decodeURIComponent(new URL(href).pathname);if(!p.startsWith(root+'/'))return null;
+  const r=p.slice(root.length+1).split('/');if(!(r[0] in LIBS))return null;
+  return {lib:r[0],folder:r.length>2?r[1]:''}}
+function edBlock(v,root,box,head){const seen=new Map();
+  box.querySelectorAll('li.fr>a').forEach(a=>{const x=srcOf(root,a.href);if(x&&!seen.has(x.lib+'/'+x.folder))seen.set(x.lib+'/'+x.folder,x)});
+  const xs=[...seen.values()].reverse(), libs=new Set(xs.map(x=>x.lib));
+  xs.forEach(x=>{const where=x.lib+(x.folder?'/'+x.folder:'');
+    head.appendChild(edA(libUrl(root,x.lib,x.folder),'Wijzigen in SharePoint: '+where,xs.length>1?'✏ '+(libs.size>1?LIBS[x.lib]:x.folder||x.lib):''))})}
+function edDecorate(){views.forEach(v=>{if(!v.dataset.sp)return;const root=spPath(v);
+  v.querySelectorAll('section.wp').forEach(s=>{const h=s.querySelector('h2');if(!h)return;
+    if(s.classList.contains('links')){h.appendChild(edA(libUrl(root,'Lists/Handige links').replace(/\/Forms\/AllItems\.aspx$/,'/AllItems.aspx'),'Handige links wijzigen in SharePoint'));return}
+    edBlock(v,root,s,h)});
+  v.querySelectorAll('details.insl').forEach(d=>edBlock(v,root,d,d.querySelector('summary')));
+  if(!v.dataset.parent){const h=[...v.querySelectorAll('h3.sec')].find(h=>h.textContent==='Studiewijzers');
+    if(h)h.appendChild(edA(libUrl(root,'Vakinhoud'),'Studiewijzers (Vakinhoud) wijzigen in SharePoint','✏ alle studiewijzers'));
+    v.querySelectorAll('.mods li>a[href^="#"]').forEach(a=>{const m=byId(a.getAttribute('href').slice(1));if(!m||!m.dataset.sp)return;
+      a.parentNode.classList.add('e');a.parentNode.appendChild(edA(libUrl(spPath(m),'Documenten'),'Documenten van deze module wijzigen in SharePoint'))})}})}
+const edt=document.createElement('span');edt.className='edt';
+function edTools(v){edt.textContent='';if(!v.dataset.sp){edt.remove();return}const root=spPath(v);
+  const add=(href,t)=>{if(edt.childNodes.length)edt.append(' · ');else edt.append('✏ ');const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=t;edt.appendChild(a)};
+  if(v.dataset.parent){add(libUrl(root,'Documenten'),'Documenten');add(libUrl(root,'Paginas'),"Pagina's");
+    add(libUrl(root,'Lists/Handige links').replace(/\/Forms\/AllItems\.aspx$/,'/AllItems.aspx'),'Links')}
+  else if(!NOVI.has(v.id))add(libUrl(root,'Vakinhoud'),'Studiewijzers');
+  spl.parentNode.appendChild(edt)}
+if(docent)edDecorate();
 let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,150)}); show();
 }
 </script>
